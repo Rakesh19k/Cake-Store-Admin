@@ -1,15 +1,27 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Download, TrendingUp } from 'lucide-react';
 import { AnalyticsCharts } from '../components/charts/AnalyticsCharts';
 import { useAppDispatch, useAppSelector } from '../store';
+import { fetchReportsAnalytics } from '../store/slices/analyticsSlice';
 import { addToast } from '../store/slices/uiSlice';
 
 export const ReportsPage: React.FC = () => {
   const dispatch = useAppDispatch();
   const orders = useAppSelector((s) => s.orders.items);
   const products = useAppSelector((s) => s.inventory.items);
+  const reports = useAppSelector((s) => s.analytics.reports);
 
-  const avgOrderValue = useMemoAvg(orders);
+  useEffect(() => {
+    dispatch(fetchReportsAnalytics());
+  }, [dispatch]);
+
+  const avgOrderValue =
+    reports?.summary.avgOrderValue ?? useMemoAvg(orders);
+  const weeklyUnitsSold =
+    reports?.summary.weeklyUnitsSold ??
+    products.reduce((s, p) => s + p.soldThisWeek, 0);
+  const totalProducts = reports?.summary.totalProducts ?? products.length;
+  const onTimeCourierRate = reports?.summary.onTimeCourierRate ?? 0;
 
   const handleDownloadAnalytics = () => {
     const lines = [
@@ -67,7 +79,7 @@ export const ReportsPage: React.FC = () => {
             ${avgOrderValue.toFixed(2)}
           </p>
           <p className="text-xs text-emerald-700 dark:text-emerald-400 mt-1 flex items-center gap-1 font-semibold">
-            <TrendingUp className="w-3.5 h-3.5" /> +8.4% vs prior period
+            <TrendingUp className="w-3.5 h-3.5" /> Across {orders.length} orders
           </p>
         </div>
 
@@ -76,10 +88,10 @@ export const ReportsPage: React.FC = () => {
             Weekly Units Sold
           </p>
           <p className="font-serif text-3xl text-[#1a241d] dark:text-[#f4f3ec] mt-2 tabular-nums">
-            {products.reduce((s, p) => s + p.soldThisWeek, 0)}
+            {weeklyUnitsSold}
           </p>
           <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba] mt-1">
-            Across {products.length} curated SKUs
+            Across {totalProducts} curated SKUs
           </p>
         </div>
 
@@ -88,7 +100,7 @@ export const ReportsPage: React.FC = () => {
             On-Time Courier Rate
           </p>
           <p className="font-serif text-3xl text-[#1a241d] dark:text-[#f4f3ec] mt-2 tabular-nums">
-            98.6%
+            {onTimeCourierRate.toFixed(1)}%
           </p>
           <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba] mt-1">
             Chilled VVIP fleet SLA

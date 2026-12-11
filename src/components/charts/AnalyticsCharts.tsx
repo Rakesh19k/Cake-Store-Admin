@@ -15,51 +15,50 @@ import {
 } from 'recharts';
 import { useAppSelector } from '../../store';
 
-const MONTHLY_REVENUE = [
-  { month: 'May', revenue: 21400, orders: 264 },
-  { month: 'Jun', revenue: 28900, orders: 312 },
-  { month: 'Jul', revenue: 25600, orders: 290 },
-  { month: 'Aug', revenue: 31200, orders: 348 },
-  { month: 'Sep', revenue: 34850, orders: 382 },
-  { month: 'Oct', revenue: 39420, orders: 424 },
-];
-
-const PEAK_HOURS = [
-  { hour: '7 AM', batch: 14 },
-  { hour: '9 AM', batch: 28 },
-  { hour: '11 AM', batch: 36 },
-  { hour: '1 PM', batch: 24 },
-  { hour: '3 PM', batch: 31 },
-  { hour: '5 PM', batch: 18 },
-];
-
 export const AnalyticsCharts: React.FC = () => {
   const themeMode = useAppSelector((s) => s.theme.mode);
+  const reports = useAppSelector((s) => s.analytics.reports);
   const products = useAppSelector((s) => s.inventory.items);
   const isDark = themeMode === 'dark';
 
-  const cakeValue = products
-    .filter((p) => p.category === 'Cakes')
-    .reduce((sum, p) => sum + p.price * Math.max(p.soldThisWeek, 1), 0);
-  const bouquetValue = products
-    .filter((p) => p.category === 'Bouquets')
-    .reduce((sum, p) => sum + p.price * Math.max(p.soldThisWeek, 1), 0);
+  const monthlyRevenue = reports?.monthlyRevenue ?? [];
+  const peakHours = reports?.peakBakingWindows ?? [];
 
-  const categoryMix = [
-    { name: 'Artisanal Cakes', value: Math.round(cakeValue) },
-    { name: 'Floral Bouquets', value: Math.round(bouquetValue) },
+  const categoryMix = reports?.categoryMix ?? [
+    {
+      name: 'Artisanal Cakes',
+      value: Math.round(
+        products
+          .filter((p) => p.category === 'Cakes')
+          .reduce((sum, p) => sum + p.price * Math.max(p.soldThisWeek, 1), 0)
+      ),
+    },
+    {
+      name: 'Floral Bouquets',
+      value: Math.round(
+        products
+          .filter((p) => p.category === 'Bouquets')
+          .reduce((sum, p) => sum + p.price * Math.max(p.soldThisWeek, 1), 0)
+      ),
+    },
   ];
 
   const primary = isDark ? '#6ee7b7' : '#1e654c';
   const secondary = isDark ? '#eab354' : '#c88a2e';
-  const gridColor = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(30,101,76,0.08)';
+  const gridColor = isDark
+    ? 'rgba(255,255,255,0.07)'
+    : 'rgba(30,101,76,0.08)';
   const axisColor = isDark ? '#b7c4ba' : '#4a584d';
 
   const tooltipStyle = {
-    backgroundColor: isDark ? 'rgba(14, 25, 19, 0.94)' : 'rgba(255, 254, 249, 0.94)',
+    backgroundColor: isDark
+      ? 'rgba(14, 25, 19, 0.94)'
+      : 'rgba(255, 254, 249, 0.94)',
     backdropFilter: 'blur(16px)',
     borderRadius: '14px',
-    border: isDark ? '1px solid rgba(110,231,183,0.22)' : '1px solid rgba(30,101,76,0.18)',
+    border: isDark
+      ? '1px solid rgba(110,231,183,0.22)'
+      : '1px solid rgba(30,101,76,0.18)',
     color: isDark ? '#f4f3ec' : '#1a241d',
     fontSize: '12px',
   };
@@ -77,15 +76,27 @@ export const AnalyticsCharts: React.FC = () => {
         </div>
         <div className="h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={MONTHLY_REVENUE} margin={{ top: 8, right: 12, left: -4, bottom: 0 }}>
+            <AreaChart
+              data={monthlyRevenue}
+              margin={{ top: 8, right: 12, left: -4, bottom: 0 }}
+            >
               <defs>
                 <linearGradient id="monthlyGrad" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor={primary} stopOpacity={0.45} />
                   <stop offset="95%" stopColor={primary} stopOpacity={0.02} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={gridColor} />
-              <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: axisColor, fontSize: 11 }} />
+              <CartesianGrid
+                strokeDasharray="3 3"
+                vertical={false}
+                stroke={gridColor}
+              />
+              <XAxis
+                dataKey="month"
+                axisLine={false}
+                tickLine={false}
+                tick={{ fill: axisColor, fontSize: 11 }}
+              />
               <YAxis
                 axisLine={false}
                 tickLine={false}
@@ -93,7 +104,10 @@ export const AnalyticsCharts: React.FC = () => {
                 tickFormatter={(v) => `$${Math.round(v / 1000)}k`}
               />
               <Tooltip
-                formatter={(val) => [`$${Number(val ?? 0).toLocaleString()}`, 'Revenue']}
+                formatter={(val) => [
+                  `$${Number(val ?? 0).toLocaleString()}`,
+                  'Revenue',
+                ]}
                 contentStyle={tooltipStyle}
               />
               <Area
@@ -133,7 +147,10 @@ export const AnalyticsCharts: React.FC = () => {
                 <Cell fill={secondary} />
               </Pie>
               <Tooltip
-                formatter={(val, name) => [`$${Number(val ?? 0).toLocaleString()}`, String(name ?? '')]}
+                formatter={(val, name) => [
+                  `$${Number(val ?? 0).toLocaleString()}`,
+                  String(name ?? ''),
+                ]}
                 contentStyle={tooltipStyle}
               />
             </PieChart>
@@ -141,12 +158,22 @@ export const AnalyticsCharts: React.FC = () => {
         </div>
         <div className="flex items-center justify-center gap-6 text-xs text-[#4a584d] dark:text-[#b7c4ba]">
           <div className="flex items-center gap-2">
-            <span className="w-3 h-3 rounded-full" style={{ backgroundColor: primary }} />
-            <span className="font-medium">Cakes (${categoryMix[0].value.toLocaleString()})</span>
+            <span
+              className="w-3 h-3 rounded-full"
+              style={{ backgroundColor: primary }}
+            />
+            <span className="font-medium">
+              Cakes (${(categoryMix[0]?.value ?? 0).toLocaleString()})
+            </span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="w-3 h-3 rounded-full" style={{ backgroundColor: secondary }} />
-            <span className="font-medium">Bouquets (${categoryMix[1].value.toLocaleString()})</span>
+            <span
+              className="w-3 h-3 rounded-full"
+              style={{ backgroundColor: secondary }}
+            />
+            <span className="font-medium">
+              Bouquets (${(categoryMix[1]?.value ?? 0).toLocaleString()})
+            </span>
           </div>
         </div>
       </div>
@@ -162,15 +189,36 @@ export const AnalyticsCharts: React.FC = () => {
         </div>
         <div className="h-52 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={PEAK_HOURS} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={gridColor} />
-              <XAxis dataKey="hour" axisLine={false} tickLine={false} tick={{ fill: axisColor, fontSize: 11 }} />
-              <YAxis axisLine={false} tickLine={false} tick={{ fill: axisColor, fontSize: 11 }} />
+            <BarChart
+              data={peakHours}
+              margin={{ top: 8, right: 8, left: -18, bottom: 0 }}
+            >
+              <CartesianGrid
+                strokeDasharray="3 3"
+                vertical={false}
+                stroke={gridColor}
+              />
+              <XAxis
+                dataKey="hour"
+                axisLine={false}
+                tickLine={false}
+                tick={{ fill: axisColor, fontSize: 11 }}
+              />
+              <YAxis
+                axisLine={false}
+                tickLine={false}
+                tick={{ fill: axisColor, fontSize: 11 }}
+              />
               <Tooltip
                 formatter={(val) => [`${val ?? 0} batches`, 'Output']}
                 contentStyle={tooltipStyle}
               />
-              <Bar dataKey="batch" fill={primary} radius={[8, 8, 2, 2]} maxBarSize={42} />
+              <Bar
+                dataKey="batch"
+                fill={primary}
+                radius={[8, 8, 2, 2]}
+                maxBarSize={42}
+              />
             </BarChart>
           </ResponsiveContainer>
         </div>

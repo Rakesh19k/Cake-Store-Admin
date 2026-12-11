@@ -1,15 +1,17 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { BellRing, LogOut, Moon, Save, Sun } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { ArtisanalImage } from '../components/common/ArtisanalImage';
+import { authFetch, logOut } from '../lib/firebase';
 import { useAppDispatch, useAppSelector } from '../store';
-import { logout, updateProfile } from '../store/slices/authSlice';
+import { logout, persistProfilePreferences } from '../store/slices/authSlice';
 import { simulateIncomingOrder } from '../store/slices/ordersSlice';
 import { setTheme } from '../store/slices/themeSlice';
 import {
-  addToast,
+  setDailyOvenCap,
   setLiveOrderAlertsEnabled,
 } from '../store/slices/uiSlice';
+import type { ThemeMode } from '../types';
 
 export const SettingsPage: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -19,22 +21,60 @@ export const SettingsPage: React.FC = () => {
   const liveOrderAlertsEnabled = useAppSelector(
     (s) => s.ui.liveOrderAlertsEnabled
   );
+  const storedOvenCap = useAppSelector((s) => s.ui.dailyOvenCap);
 
   const [name, setName] = useState(user.name);
   const [role, setRole] = useState(user.role);
   const [email, setEmail] = useState(user.email);
-  const [dailyOvenCap, setDailyOvenCap] = useState(36);
+  const [ovenCapDraft, setOvenCapDraft] = useState(storedOvenCap);
+
+  useEffect(() => {
+    setName(user.name);
+    setRole(user.role);
+    setEmail(user.email);
+  }, [user.name, user.role, user.email]);
+
+  useEffect(() => {
+    setOvenCapDraft(storedOvenCap);
+  }, [storedOvenCap]);
 
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
-    dispatch(updateProfile({ name, role, email }));
+    dispatch(setDailyOvenCap(ovenCapDraft));
     dispatch(
-      addToast({
-        title: 'Settings Saved',
-        description: 'Chef profile and studio preferences updated.',
-        variant: 'success',
+      persistProfilePreferences({
+        name,
+        role,
+        email,
+        dailyOvenCap: ovenCapDraft,
       })
     );
+  };
+
+  const handleThemeSelect = (nextMode: ThemeMode) => {
+    dispatch(setTheme(nextMode));
+    authFetch('/api/profile', {
+      method: 'PATCH',
+      body: JSON.stringify({ themeMode: nextMode }),
+    }).catch(() => {});
+  };
+
+  const handleAlertsToggle = (enabled: boolean) => {
+    dispatch(setLiveOrderAlertsEnabled(enabled));
+    authFetch('/api/profile', {
+      method: 'PATCH',
+      body: JSON.stringify({ liveOrderAlertsEnabled: enabled }),
+    }).catch(() => {});
+  };
+
+  const handleSignOut = async () => {
+    try {
+      await logOut();
+    } catch {
+      // continue local logout
+    }
+    dispatch(logout());
+    navigate('/login');
   };
 
   return (
@@ -62,7 +102,7 @@ export const SettingsPage: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <button
             type="button"
-            onClick={() => dispatch(setTheme('light'))}
+            onClick={() => handleThemeSelect('light')}
             className={`p-5 rounded-2xl text-left flex items-center gap-4 border transition-all min-h-[68px] ${
               themeMode === 'light'
                 ? 'liquid-glass-accent text-white border-transparent'
@@ -72,13 +112,15 @@ export const SettingsPage: React.FC = () => {
             <Sun className="w-5 h-5 shrink-0" />
             <div>
               <p className="font-bold text-sm">Pistachio Cream Glass</p>
-              <p className="text-xs opacity-80">Warm champagne &amp; sage emerald</p>
+              <p className="text-xs opacity-80">
+                Warm champagne &amp; sage emerald
+              </p>
             </div>
           </button>
 
           <button
             type="button"
-            onClick={() => dispatch(setTheme('dark'))}
+            onClick={() => handleThemeSelect('dark')}
             className={`p-5 rounded-2xl text-left flex items-center gap-4 border transition-all min-h-[68px] ${
               themeMode === 'dark'
                 ? 'liquid-glass-accent text-white border-transparent'
@@ -88,7 +130,9 @@ export const SettingsPage: React.FC = () => {
             <Moon className="w-5 h-5 shrink-0" />
             <div>
               <p className="font-bold text-sm">Cypress Velvet Glass</p>
-              <p className="text-xs opacity-80">Deep forest &amp; pistachio mint</p>
+              <p className="text-xs opacity-80">
+                Deep forest &amp; pistachio mint
+              </p>
             </div>
           </button>
         </div>
@@ -142,13 +186,13 @@ export const SettingsPage: React.FC = () => {
           </div>
           <div>
             <label className="block text-xs font-semibold text-[#4a584d] dark:text-[#b7c4ba] mb-1.5">
-              Portal Email
+              Authorized Admin Email
             </label>
             <input
               type="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#1e654c]/15 dark:border-white/15 text-sm text-[#1a241d] dark:text-[#f4f3ec]"
+              readOnly
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/35 dark:bg-black/20 border border-[#1e654c]/15 dark:border-white/15 text-sm text-[#4a584d] dark:text-[#b7c4ba] cursor-not-allowed"
             />
           </div>
           <div>
@@ -159,8 +203,8 @@ export const SettingsPage: React.FC = () => {
               type="number"
               min={10}
               max={120}
-              value={dailyOvenCap}
-              onChange={(e) => setDailyOvenCap(Number(e.target.value))}
+              value={ovenCapDraft}
+              onChange={(e) => setOvenCapDraft(Number(e.target.value))}
               className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#1e654c]/15 dark:border-white/15 text-sm tabular-nums text-[#1a241d] dark:text-[#f4f3ec]"
             />
           </div>
@@ -171,9 +215,7 @@ export const SettingsPage: React.FC = () => {
             <input
               type="checkbox"
               checked={liveOrderAlertsEnabled}
-              onChange={(e) =>
-                dispatch(setLiveOrderAlertsEnabled(e.target.checked))
-              }
+              onChange={(e) => handleAlertsToggle(e.target.checked)}
               className="w-5 h-5 accent-[#1e654c] shrink-0"
             />
             <div>
@@ -198,10 +240,7 @@ export const SettingsPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
           <button
             type="button"
-            onClick={() => {
-              dispatch(logout());
-              navigate('/login');
-            }}
+            onClick={handleSignOut}
             className="px-4 py-2.5 rounded-xl border border-[#1e654c]/25 dark:border-white/15 text-sm font-semibold text-[#1e654c] dark:text-[#6ee7b7] flex items-center gap-2 hover:bg-[#1e654c]/10 min-h-[44px]"
           >
             <LogOut className="w-4 h-4" />

@@ -10,7 +10,7 @@ import { ArtisanalImage } from '../components/common/ArtisanalImage';
 import { ProductFormModal } from '../components/modals/ProductFormModal';
 import { useAppDispatch, useAppSelector } from '../store';
 import {
-  adjustProductStock,
+  persistProductStockDelta,
   setInventoryCategory,
   setInventorySearch,
 } from '../store/slices/inventorySlice';
@@ -133,7 +133,7 @@ export const InventoryPage: React.FC = () => {
             ${totalValuation.toLocaleString()}
           </h3>
           <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba] mt-2">
-            +12% from last month
+            Across {products.length} catalog SKUs
           </p>
         </div>
 
@@ -257,7 +257,10 @@ export const InventoryPage: React.FC = () => {
                           type="button"
                           onClick={() =>
                             dispatch(
-                              adjustProductStock({ id: product.id, delta: -1 })
+                              persistProductStockDelta({
+                                id: product.id,
+                                delta: -1,
+                              })
                             )
                           }
                           aria-label={`Decrease stock for ${product.name}`}
@@ -288,7 +291,10 @@ export const InventoryPage: React.FC = () => {
                           type="button"
                           onClick={() =>
                             dispatch(
-                              adjustProductStock({ id: product.id, delta: 1 })
+                              persistProductStockDelta({
+                                id: product.id,
+                                delta: 1,
+                              })
                             )
                           }
                           aria-label={`Increase stock for ${product.name}`}

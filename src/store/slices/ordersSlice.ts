@@ -1,7 +1,11 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { INITIAL_ORDERS, IMAGES } from '../../data/seedData';
+import { authFetch } from '../../lib/firebase';
 import { Order, OrderStatus } from '../../types';
 import type { AppDispatch, RootState } from '../index';
+import {
+  fetchDashboardAnalytics,
+  fetchReportsAnalytics,
+} from './analyticsSlice';
 import { addToast } from './uiSlice';
 
 interface OrdersState {
@@ -10,17 +14,14 @@ interface OrdersState {
   searchQuery: string;
   statusFilter: OrderStatus | 'all';
   priorityDismissed: boolean;
-  simulationCursor: number;
 }
 
 const initialState: OrdersState = {
-  items: INITIAL_ORDERS,
-  bakersNote:
-    'High volume of custom floral orders for Saturday morning. Ensure we have extra fresh peonies and edible gold leaf in stock by Friday.',
+  items: [],
+  bakersNote: '',
   searchQuery: '',
   statusFilter: 'all',
   priorityDismissed: false,
-  simulationCursor: 0,
 };
 
 export interface CreateOrderPayload {
@@ -38,65 +39,6 @@ export interface CreateOrderPayload {
   image?: string;
   isPriority?: boolean;
 }
-
-const INCOMING_ORDER_TEMPLATES = [
-  {
-    customerName: 'Clara Vance',
-    customerEmail: 'clara.vance@atelier.co',
-    customerPhone: '+1 (555) 204-8821',
-    itemName: 'Rose Lychee Bloom & Peonies',
-    itemDescription: '2-Tier Chiffon Cake with Silk-Tied Peony Bouquet',
-    quantity: 1,
-    unitPrice: 245.0,
-    deliveryVenue: 'Gramercy Loft',
-    deliveryAddress: '34 Gramercy Park E, New York, NY 10003',
-    scheduledDelivery: 'Today · 04:30 PM',
-    image: IMAGES.roseLychee,
-    isPriority: true,
-  },
-  {
-    customerName: 'Devon Brooks',
-    customerEmail: 'dbrooks@meridian.org',
-    customerPhone: '+1 (555) 619-3302',
-    itemName: 'Grand Tiered Wedding Cake',
-    itemDescription: '3-Tiers, Madagascar Vanilla, Fresh Raspberry Compote',
-    quantity: 1,
-    unitPrice: 850.0,
-    deliveryVenue: 'The Foundry',
-    deliveryAddress: '42-38 9th St, Long Island City, NY 11101',
-    scheduledDelivery: 'Oct 27, 11:00 AM',
-    image: IMAGES.weddingCakeTiered,
-    isPriority: true,
-  },
-  {
-    customerName: 'Mei Chen',
-    customerEmail: 'mei.chen@gallery9.com',
-    customerPhone: '+1 (555) 845-1904',
-    itemName: 'Signature Pastry Bouquet',
-    itemDescription: '24 Pastel Macaron Blossoms & Edible Gold Leaf',
-    quantity: 2,
-    unitPrice: 95.0,
-    deliveryVenue: 'Crosby Street Studio',
-    deliveryAddress: '79 Crosby St, SoHo, NY 10012',
-    scheduledDelivery: 'Today · 05:15 PM',
-    image: IMAGES.pastryBouquet,
-    isPriority: false,
-  },
-  {
-    customerName: 'Aarav Sharma',
-    customerEmail: 'aarav.s@verve.vc',
-    customerPhone: '+1 (555) 773-6210',
-    itemName: 'Saffron Pistachio Reserve',
-    itemDescription: 'Kashmiri Saffron Sponge & Roasted Pistachio Cream',
-    quantity: 1,
-    unitPrice: 185.0,
-    deliveryVenue: 'Tribeca Rooftop',
-    deliveryAddress: '2 Desbrosses St, New York, NY 10013',
-    scheduledDelivery: 'Tomorrow · 01:00 PM',
-    image: IMAGES.saffronPistachio,
-    isPriority: false,
-  },
-];
 
 function buildTimelineForStatus(order: Order, nextStatus: OrderStatus) {
   const base = order.timeline.map((t) => ({ ...t }));
@@ -170,11 +112,26 @@ const ordersSlice = createSlice({
   name: 'orders',
   initialState,
   reducers: {
+    hydrateOrders(
+      state,
+      action: PayloadAction<{ orders: Order[]; bakersNote: string }>
+    ) {
+      state.items = action.payload.orders;
+      state.bakersNote = action.payload.bakersNote;
+    },
     setOrderSearch(state, action: PayloadAction<string>) {
       state.searchQuery = action.payload;
     },
     setOrderStatusFilter(state, action: PayloadAction<OrderStatus | 'all'>) {
       state.statusFilter = action.payload;
+    },
+    upsertOrder(state, action: PayloadAction<Order>) {
+      const idx = state.items.findIndex((o) => o.id === action.payload.id);
+      if (idx >= 0) {
+        state.items[idx] = action.payload;
+      } else {
+        state.items.unshift(action.payload);
+      }
     },
     updateOrderStatus(
       state,
@@ -202,137 +159,235 @@ const ordersSlice = createSlice({
     updateBakersNote(state, action: PayloadAction<string>) {
       state.bakersNote = action.payload;
     },
-    incrementSimulationCursor(state) {
-      state.simulationCursor += 1;
-    },
-    createOrder(state, action: PayloadAction<CreateOrderPayload>) {
-      const payload = action.payload;
-      const numericSuffix = 9045 + state.items.length;
-      const id = payload.id || `#SC-${numericSuffix}`;
-      const initials = payload.customerName
-        .split(' ')
-        .map((p) => p[0])
-        .join('')
-        .slice(0, 2)
-        .toUpperCase();
-      const total = payload.quantity * payload.unitPrice;
-      const newOrder: Order = {
-        id,
-        customerName: payload.customerName,
-        customerInitials: initials || 'GC',
-        customerEmail: payload.customerEmail || 'client@sonalicakes.com',
-        customerPhone: payload.customerPhone || '+1 (555) 201-9988',
-        collectionTitle: payload.itemName,
-        summaryItem:
-          payload.quantity > 1
-            ? `${payload.itemName} (x${payload.quantity})`
-            : payload.itemName,
-        dateDisplay: 'Just now',
-        scheduledDelivery: payload.scheduledDelivery || 'Oct 26, 2024',
-        deliveryVenue: payload.deliveryVenue || 'Private Residence',
-        deliveryAddress:
-          payload.deliveryAddress || '410 Lafayette St, New York, NY 10003',
-        distanceMiles: 4.5,
-        routeLabel: 'ATELIER DIRECT',
-        total,
-        status: 'pending',
-        isPriority: payload.isPriority,
-        internalNote: 'Newly received order awaiting kitchen confirmation.',
-        items: [
-          {
-            id: `item-${numericSuffix}-1`,
-            name: payload.itemName,
-            description:
-              payload.itemDescription || 'Artisanal signature preparation',
-            quantity: payload.quantity,
-            price: payload.unitPrice,
-            image: payload.image || IMAGES.roseLychee,
-            tags: ['New Order'],
-          },
-        ],
-        timeline: [
-          {
-            id: 't1',
-            title: 'Order Received',
-            timestamp: 'Just now',
-            description: 'Received via boutique portal.',
-            completed: true,
-          },
-          {
-            id: 't2',
-            title: 'Ingredients Sourced',
-            timestamp: 'Queued',
-            description: 'Awaiting pantry allocation.',
-            completed: false,
-            active: true,
-          },
-          {
-            id: 't3',
-            title: 'Baking In Progress',
-            timestamp: 'Scheduled',
-            description: 'Oven slot pending confirmation.',
-            completed: false,
-          },
-          {
-            id: 't4',
-            title: 'Scheduled for Delivery',
-            timestamp: payload.scheduledDelivery || 'Oct 26, 2024',
-            description: 'Chilled courier delivery.',
-            completed: false,
-          },
-        ],
-      };
-      state.items.unshift(newOrder);
-    },
   },
 });
 
 export const {
+  hydrateOrders,
   setOrderSearch,
   setOrderStatusFilter,
+  upsertOrder,
   updateOrderStatus,
   saveOrderNote,
   updateBakersNote,
-  incrementSimulationCursor,
-  createOrder,
 } = ordersSlice.actions;
 
 export const createOrderWithToast =
   (payload: Omit<CreateOrderPayload, 'id'>) =>
-  (dispatch: AppDispatch, getState: () => RootState) => {
+  async (dispatch: AppDispatch, getState: () => RootState) => {
     const state = getState();
-    const nextId = `#SC-${9045 + state.orders.items.length}`;
-    dispatch(createOrder({ ...payload, id: nextId }));
+    const nextId = `#SC-${9045 + state.orders.items.length + Math.floor(Math.random() * 90)}`;
 
-    if (state.ui.liveOrderAlertsEnabled) {
-      const itemSummary =
-        payload.quantity > 1
-          ? `${payload.itemName} (x${payload.quantity})`
-          : payload.itemName;
+    try {
+      const res = await authFetch('/api/orders', {
+        method: 'POST',
+        body: JSON.stringify({ ...payload, id: nextId }),
+      });
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(body.error || 'Could not create order.');
+      }
+      const data = (await res.json()) as { order: Order };
+      dispatch(upsertOrder(data.order));
+      dispatch(fetchDashboardAnalytics());
+      dispatch(fetchReportsAnalytics());
+
+      if (state.ui.liveOrderAlertsEnabled) {
+        const itemSummary =
+          payload.quantity > 1
+            ? `${payload.itemName} (x${payload.quantity})`
+            : payload.itemName;
+        dispatch(
+          addToast({
+            variant: 'order',
+            title: 'New Order Received',
+            orderId: data.order.id,
+            customerName: data.order.customerName,
+            itemSummary,
+            amount: data.order.total,
+            durationMs: 7500,
+          })
+        );
+      }
+      return data.order.id;
+    } catch (error) {
       dispatch(
         addToast({
-          variant: 'order',
-          title: 'New Order Received',
-          orderId: nextId,
-          customerName: payload.customerName,
-          itemSummary,
-          amount: payload.quantity * payload.unitPrice,
-          durationMs: 7500,
+          title: 'Order Creation Failed',
+          description:
+            error instanceof Error
+              ? error.message
+              : 'Unable to save order to database.',
+          variant: 'error',
         })
       );
+      return null;
     }
-    return nextId;
   };
 
 export const simulateIncomingOrder =
-  () => (dispatch: AppDispatch, getState: () => RootState) => {
+  () => async (dispatch: AppDispatch, getState: () => RootState) => {
     const state = getState();
-    const template =
-      INCOMING_ORDER_TEMPLATES[
-        state.orders.simulationCursor % INCOMING_ORDER_TEMPLATES.length
-      ];
-    dispatch(incrementSimulationCursor());
-    return dispatch(createOrderWithToast(template));
+    try {
+      const res = await authFetch('/api/orders/simulate', {
+        method: 'POST',
+      });
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(body.error || 'Could not create incoming order.');
+      }
+      const data = (await res.json()) as { order: Order };
+      dispatch(upsertOrder(data.order));
+      dispatch(fetchDashboardAnalytics());
+      dispatch(fetchReportsAnalytics());
+
+      if (state.ui.liveOrderAlertsEnabled) {
+        dispatch(
+          addToast({
+            variant: 'order',
+            title: 'New Order Received',
+            orderId: data.order.id,
+            customerName: data.order.customerName,
+            itemSummary: data.order.summaryItem,
+            amount: data.order.total,
+            durationMs: 7500,
+          })
+        );
+      }
+      return data.order.id;
+    } catch (error) {
+      dispatch(
+        addToast({
+          title: 'Order Simulation Failed',
+          description:
+            error instanceof Error
+              ? error.message
+              : 'Unable to create order in database.',
+          variant: 'error',
+        })
+      );
+      return null;
+    }
+  };
+
+export const persistOrderStatus =
+  (payload: {
+    id: string;
+    status: OrderStatus;
+    toastTitle?: string;
+    toastDescription?: string;
+    toastVariant?: 'success' | 'info' | 'warning';
+  }) =>
+  async (dispatch: AppDispatch) => {
+    dispatch(updateOrderStatus({ id: payload.id, status: payload.status }));
+    try {
+      const res = await authFetch(
+        `/api/orders/${encodeURIComponent(payload.id)}/status`,
+        {
+          method: 'PATCH',
+          body: JSON.stringify({ status: payload.status }),
+        }
+      );
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(body.error || 'Failed to update order status.');
+      }
+      const data = (await res.json()) as { order: Order };
+      dispatch(upsertOrder(data.order));
+      dispatch(fetchDashboardAnalytics());
+      dispatch(fetchReportsAnalytics());
+      dispatch(
+        addToast({
+          title: payload.toastTitle || `Order ${payload.id} Updated`,
+          description:
+            payload.toastDescription ||
+            `Status updated to ${payload.status.replaceAll('_', ' ')}.`,
+          variant: payload.toastVariant || 'success',
+        })
+      );
+    } catch (error) {
+      dispatch(
+        addToast({
+          title: 'Update Failed',
+          description:
+            error instanceof Error
+              ? error.message
+              : 'Unable to persist order status.',
+          variant: 'error',
+        })
+      );
+    }
+  };
+
+export const persistOrderNote =
+  (payload: { id: string; note: string }) => async (dispatch: AppDispatch) => {
+    dispatch(saveOrderNote(payload));
+    try {
+      const res = await authFetch(
+        `/api/orders/${encodeURIComponent(payload.id)}/note`,
+        {
+          method: 'PATCH',
+          body: JSON.stringify({ note: payload.note }),
+        }
+      );
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(body.error || 'Failed to save note.');
+      }
+      const data = (await res.json()) as { order: Order };
+      dispatch(upsertOrder(data.order));
+      dispatch(
+        addToast({
+          title: 'Internal Note Saved',
+          description: `Kitchen note saved for ${payload.id}.`,
+          variant: 'success',
+        })
+      );
+    } catch (error) {
+      dispatch(
+        addToast({
+          title: 'Note Save Failed',
+          description:
+            error instanceof Error
+              ? error.message
+              : 'Unable to save internal note.',
+          variant: 'error',
+        })
+      );
+    }
+  };
+
+export const persistBakersNote =
+  (bakersNote: string) => async (dispatch: AppDispatch) => {
+    dispatch(updateBakersNote(bakersNote));
+    try {
+      const res = await authFetch('/api/studio/bakers-note', {
+        method: 'PATCH',
+        body: JSON.stringify({ bakersNote }),
+      });
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(body.error || "Failed to save Baker's Note.");
+      }
+      dispatch(
+        addToast({
+          title: "Baker's Note Updated",
+          description: 'Kitchen prep advisory saved across stations.',
+          variant: 'success',
+        })
+      );
+    } catch (error) {
+      dispatch(
+        addToast({
+          title: 'Save Failed',
+          description:
+            error instanceof Error
+              ? error.message
+              : "Unable to save Baker's Note.",
+          variant: 'error',
+        })
+      );
+    }
   };
 
 export default ordersSlice.reducer;

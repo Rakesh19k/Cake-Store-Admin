@@ -1,15 +1,16 @@
 import React, { useMemo, useState } from 'react';
 import { Mail, MapPin, Phone, Search, Sparkles } from 'lucide-react';
-import { INITIAL_CUSTOMERS } from '../data/seedData';
+import { useAppSelector } from '../store';
 import { Customer } from '../types';
 
 export const CustomersPage: React.FC = () => {
+  const customers = useAppSelector((s) => s.customers.items);
   const [search, setSearch] = useState('');
   const [tierFilter, setTierFilter] = useState<'All' | Customer['tier']>('All');
 
   const filteredCustomers = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return INITIAL_CUSTOMERS.filter((c) => {
+    return customers.filter((c) => {
       const tierOk = tierFilter === 'All' || c.tier === tierFilter;
       const queryOk =
         !q ||
@@ -18,7 +19,7 @@ export const CustomersPage: React.FC = () => {
         c.city.toLowerCase().includes(q);
       return tierOk && queryOk;
     });
-  }, [search, tierFilter]);
+  }, [customers, search, tierFilter]);
 
   return (
     <div className="space-y-8">

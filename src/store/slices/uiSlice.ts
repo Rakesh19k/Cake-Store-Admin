@@ -6,6 +6,7 @@ interface UiState {
   newOrderModalOpen: boolean;
   assistanceModalOpen: boolean;
   liveOrderAlertsEnabled: boolean;
+  dailyOvenCap: number;
   toasts: ToastMessage[];
 }
 
@@ -14,6 +15,7 @@ const initialState: UiState = {
   newOrderModalOpen: false,
   assistanceModalOpen: false,
   liveOrderAlertsEnabled: true,
+  dailyOvenCap: 36,
   toasts: [],
 };
 
@@ -23,6 +25,16 @@ const uiSlice = createSlice({
   name: 'ui',
   initialState,
   reducers: {
+    hydrateUiSettings(
+      state,
+      action: PayloadAction<{
+        liveOrderAlertsEnabled: boolean;
+        dailyOvenCap: number;
+      }>
+    ) {
+      state.liveOrderAlertsEnabled = action.payload.liveOrderAlertsEnabled;
+      state.dailyOvenCap = action.payload.dailyOvenCap;
+    },
     setPriorityModalOpen(state, action: PayloadAction<boolean>) {
       state.priorityModalOpen = action.payload;
     },
@@ -34,6 +46,9 @@ const uiSlice = createSlice({
     },
     setLiveOrderAlertsEnabled(state, action: PayloadAction<boolean>) {
       state.liveOrderAlertsEnabled = action.payload;
+    },
+    setDailyOvenCap(state, action: PayloadAction<number>) {
+      state.dailyOvenCap = action.payload;
     },
     addToast(state, action: PayloadAction<Omit<ToastMessage, 'id'>>) {
       const nextToast: ToastMessage = {
@@ -56,10 +71,12 @@ const uiSlice = createSlice({
 });
 
 export const {
+  hydrateUiSettings,
   setPriorityModalOpen,
   setNewOrderModalOpen,
   setAssistanceModalOpen,
   setLiveOrderAlertsEnabled,
+  setDailyOvenCap,
   addToast,
   dismissToast,
   clearAllToasts,

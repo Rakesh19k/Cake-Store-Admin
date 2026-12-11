@@ -44,9 +44,9 @@ export interface Order {
   routeLabel: string;
   total: number;
   status: OrderStatus;
-  items: OrderItem[];
   internalNote: string;
   isPriority?: boolean;
+  items: OrderItem[];
   timeline: TimelineEvent[];
 }
 
@@ -93,6 +93,35 @@ export interface DriverRoute {
   etaMinutes: number;
   zone: string;
   orderId: string;
+  onTimeRate?: number;
+}
+
+export interface DashboardData {
+  kpis: {
+    totalOrders: number;
+    totalRevenue: number;
+    inOvenCount: number;
+    pendingCount: number;
+    averageRating: number;
+    verifiedReviewsCount: number;
+    completedRatePct: number;
+  };
+  popularTreats: Product[];
+  recentOrders: Order[];
+  priorityOrder: Order | null;
+  orderFlow: Record<'7d' | '30d' | '90d', ChartDataPoint[]>;
+}
+
+export interface ReportsData {
+  summary: {
+    avgOrderValue: number;
+    weeklyUnitsSold: number;
+    totalProducts: number;
+    onTimeCourierRate: number;
+  };
+  monthlyRevenue: { month: string; revenue: number; orders: number }[];
+  peakBakingWindows: { hour: string; batch: number }[];
+  categoryMix: { name: string; value: number }[];
 }
 
 export interface ToastMessage {

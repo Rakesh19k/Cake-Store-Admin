@@ -13,19 +13,20 @@ import {
   Users,
 } from 'lucide-react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { authFetch, logOut } from '../../lib/firebase';
 import { useAppDispatch, useAppSelector } from '../../store';
 import { logout } from '../../store/slices/authSlice';
-import { simulateIncomingOrder } from '../../store/slices/ordersSlice';
 import { toggleTheme } from '../../store/slices/themeSlice';
 import {
+  addToast,
   setNewOrderModalOpen,
   setPriorityModalOpen,
 } from '../../store/slices/uiSlice';
 import { ArtisanalImage } from '../common/ArtisanalImage';
+import { ToastContainer } from '../common/ToastContainer';
 import { AssistanceModal } from '../modals/AssistanceModal';
 import { NewOrderModal } from '../modals/NewOrderModal';
 import { PriorityOrderModal } from '../modals/PriorityOrderModal';
-import { ToastContainer } from '../common/ToastContainer';
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -63,7 +64,19 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
   const pendingCount = orders.filter((o) => o.status === 'pending').length;
 
   useEffect(() => {
-    if (initialToastSent.current || !liveOrderAlertsEnabled) return;
+    if (
+      initialToastSent.current ||
+      !liveOrderAlertsEnabled ||
+      orders.length === 0
+    ) {
+      return;
+    }
+
+    const pendingPriority =
+      orders.find((o) => o.isPriority && o.status === 'pending') ||
+      orders.find((o) => o.status === 'pending');
+
+    if (!pendingPriority) return;
     initialToastSent.current = true;
 
     try {
@@ -75,16 +88,26 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
     }
 
     const timer = window.setTimeout(() => {
-      dispatch(simulateIncomingOrder());
+      dispatch(
+        addToast({
+          variant: 'order',
+          title: 'New Order Received',
+          orderId: pendingPriority.id,
+          customerName: pendingPriority.customerName,
+          itemSummary: pendingPriority.summaryItem,
+          amount: pendingPriority.total,
+          durationMs: 7500,
+        })
+      );
       try {
         window.sessionStorage.setItem('sonali-initial-order-toast', '1');
       } catch {
         // ignore storage errors
       }
-    }, 2400);
+    }, 1800);
 
     return () => window.clearTimeout(timer);
-  }, [dispatch, liveOrderAlertsEnabled]);
+  }, [dispatch, liveOrderAlertsEnabled, orders]);
 
   const getPageTitle = () => {
     if (location.pathname.startsWith('/orders/')) return 'Order Details';
@@ -96,7 +119,23 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
     return 'Bakery Overview';
   };
 
-  const handleSignOut = () => {
+  const handleToggleTheme = () => {
+    const nextTheme = themeMode === 'dark' ? 'light' : 'dark';
+    dispatch(toggleTheme());
+    authFetch('/api/profile', {
+      method: 'PATCH',
+      body: JSON.stringify({ themeMode: nextTheme }),
+    }).catch(() => {
+      // keep local theme update even if background sync fails
+    });
+  };
+
+  const handleSignOut = async () => {
+    try {
+      await logOut();
+    } catch {
+      // continue local logout even if Firebase signOut throws
+    }
     dispatch(logout());
     navigate('/login');
   };
@@ -177,7 +216,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
               <button
                 type="button"
                 onClick={handleSignOut}
-                title="Switch Account / Login Screen"
+                title="Sign out"
                 aria-label="Sign out to login screen"
                 className="p-2 rounded-xl text-[#4a584d] dark:text-[#b7c4ba] hover:bg-white/45 dark:hover:bg-white/10 transition-colors"
               >
@@ -218,7 +257,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
 
               <button
                 type="button"
-                onClick={() => dispatch(toggleTheme())}
+                onClick={handleToggleTheme}
                 aria-label={
                   themeMode === 'dark'
                     ? 'Switch to light mode'
@@ -280,10 +319,10 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                 Reports
               </NavLink>
               <NavLink
-                to="/login"
+                to="/settings"
                 className="hover:text-[#1e654c] dark:hover:text-[#6ee7b7] transition-colors"
               >
-                Portal Login
+                Settings
               </NavLink>
             </div>
           </footer>

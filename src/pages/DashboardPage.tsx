@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   BellRing,
   ChevronRight,
@@ -16,6 +16,7 @@ import { OrderFlowChart } from '../components/charts/OrderFlowChart';
 import { ArtisanalImage } from '../components/common/ArtisanalImage';
 import { StatusBadge } from '../components/common/StatusBadge';
 import { useAppDispatch, useAppSelector } from '../store';
+import { fetchDashboardAnalytics } from '../store/slices/analyticsSlice';
 import { simulateIncomingOrder } from '../store/slices/ordersSlice';
 import {
   addToast,
@@ -29,41 +30,60 @@ export const DashboardPage: React.FC = () => {
   const orders = useAppSelector((s) => s.orders.items);
   const products = useAppSelector((s) => s.inventory.items);
   const user = useAppSelector((s) => s.auth.user);
+  const dashboard = useAppSelector((s) => s.analytics.dashboard);
 
   const [searchTerm, setSearchTerm] = useState('');
 
-  const priorityOrder = orders.find(
-    (o) => o.isPriority && o.status === 'pending'
-  );
+  useEffect(() => {
+    dispatch(fetchDashboardAnalytics());
+  }, [dispatch]);
 
+  const priorityOrder =
+    dashboard?.priorityOrder ??
+    orders.find((o) => o.isPriority && o.status === 'pending') ??
+    null;
+
+  const totalOrders = dashboard?.kpis.totalOrders ?? orders.length;
   const totalRevenue = useMemo(
-    () => orders.reduce((acc, o) => (o.status !== 'rejected' ? acc + o.total : acc), 0),
-    [orders]
-  );
-
-  const inOvenCount = useMemo(
-    () => orders.filter((o) => o.status === 'baking').length + 16,
-    [orders]
-  );
-
-  const popularTreats = useMemo(
     () =>
-      [...products]
-        .sort((a, b) => b.soldThisWeek - a.soldThisWeek)
-        .slice(0, 3),
-    [products]
+      dashboard?.kpis.totalRevenue ??
+      orders.reduce(
+        (acc, o) => (o.status !== 'rejected' ? acc + o.total : acc),
+        0
+      ),
+    [dashboard?.kpis.totalRevenue, orders]
   );
+  const inOvenCount = useMemo(
+    () =>
+      dashboard?.kpis.inOvenCount ??
+      orders.filter((o) => o.status === 'baking').length,
+    [dashboard?.kpis.inOvenCount, orders]
+  );
+  const completedRatePct = dashboard?.kpis.completedRatePct ?? 0;
+  const averageRating = dashboard?.kpis.averageRating ?? 0;
+  const verifiedReviewsCount = dashboard?.kpis.verifiedReviewsCount ?? 0;
+
+  const popularTreats = useMemo(() => {
+    if (dashboard?.popularTreats && dashboard.popularTreats.length > 0) {
+      return dashboard.popularTreats;
+    }
+    return [...products]
+      .sort((a, b) => b.soldThisWeek - a.soldThisWeek)
+      .slice(0, 3);
+  }, [dashboard?.popularTreats, products]);
 
   const filteredOrders = useMemo(() => {
     const q = searchTerm.trim().toLowerCase();
-    if (!q) return orders.slice(0, 5);
+    if (!q) {
+      return (dashboard?.recentOrders ?? orders).slice(0, 5);
+    }
     return orders.filter(
       (o) =>
         o.id.toLowerCase().includes(q) ||
         o.customerName.toLowerCase().includes(q) ||
         o.summaryItem.toLowerCase().includes(q)
     );
-  }, [orders, searchTerm]);
+  }, [dashboard?.recentOrders, orders, searchTerm]);
 
   const handleExportCsv = () => {
     const headers = ['Order ID,Customer,Item,Date,Status,Total'];
@@ -164,7 +184,7 @@ export const DashboardPage: React.FC = () => {
         </div>
       )}
 
-      {/* 4 KPI Bento Cards */}
+      {/* 4 KPI Bento Cards (100% Database-Backed) */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <div className="liquid-glass rounded-2xl p-5 sm:p-6 flex flex-col justify-between min-h-[140px]">
           <div className="flex items-center justify-between">
@@ -175,11 +195,11 @@ export const DashboardPage: React.FC = () => {
           </div>
           <div>
             <p className="text-3xl sm:text-4xl font-serif font-bold text-[#1a241d] dark:text-[#f4f3ec] tabular-nums">
-              {133 + orders.length}
+              {totalOrders}
             </p>
             <p className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold mt-1 flex items-center gap-1">
               <TrendingUp className="w-3.5 h-3.5" />
-              +12% vs last week
+              {completedRatePct}% fulfilled
             </p>
           </div>
         </div>
@@ -193,9 +213,11 @@ export const DashboardPage: React.FC = () => {
           </div>
           <div>
             <p className="text-3xl sm:text-4xl font-serif font-bold tabular-nums">
-              ${(1200 + totalRevenue).toLocaleString()}
+              ${totalRevenue.toLocaleString('en-US', { maximumFractionDigits: 2 })}
             </p>
-            <p className="text-xs text-emerald-100/90 mt-1">Updated live</p>
+            <p className="text-xs text-emerald-100/90 mt-1">
+              Live order total
+            </p>
           </div>
         </div>
 
@@ -208,10 +230,10 @@ export const DashboardPage: React.FC = () => {
           </div>
           <div>
             <p className="text-3xl sm:text-4xl font-serif font-bold text-[#1a241d] dark:text-[#f4f3ec] tabular-nums">
-              4.9
+              {averageRating.toFixed(1)}
             </p>
-            <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba] mt-1">
-              328 verified reviews
+            <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba] mt-1 tabular-nums">
+              {verifiedReviewsCount} verified reviews
             </p>
           </div>
         </div>
@@ -228,7 +250,7 @@ export const DashboardPage: React.FC = () => {
               {inOvenCount}
             </p>
             <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba] mt-1">
-              Active prep items
+              Active baking orders
             </p>
           </div>
         </div>

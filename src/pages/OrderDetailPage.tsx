@@ -16,18 +16,15 @@ import {
   XCircle,
 } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { IMAGES } from '../data/seedData';
+import { IMAGES } from '../constants/images';
 import { ArtisanalImage } from '../components/common/ArtisanalImage';
 import { StatusBadge } from '../components/common/StatusBadge';
 import { useAppDispatch, useAppSelector } from '../store';
 import {
-  saveOrderNote,
-  updateOrderStatus,
+  persistOrderNote,
+  persistOrderStatus,
 } from '../store/slices/ordersSlice';
-import {
-  addToast,
-  setAssistanceModalOpen,
-} from '../store/slices/uiSlice';
+import { setAssistanceModalOpen } from '../store/slices/uiSlice';
 import { OrderStatus } from '../types';
 
 const WORKFLOW_STEPS: {
@@ -77,25 +74,19 @@ export const OrderDetailPage: React.FC = () => {
   }
 
   const handleStatusChange = (nextStatus: OrderStatus) => {
-    dispatch(updateOrderStatus({ id: order.id, status: nextStatus }));
     dispatch(
-      addToast({
-        title: `Order ${order.id} Updated`,
-        description: `Status set to ${nextStatus.replaceAll('_', ' ')}.`,
-        variant: nextStatus === 'rejected' ? 'warning' : 'success',
+      persistOrderStatus({
+        id: order.id,
+        status: nextStatus,
+        toastTitle: `Order ${order.id} Updated`,
+        toastDescription: `Status set to ${nextStatus.replaceAll('_', ' ')}.`,
+        toastVariant: nextStatus === 'rejected' ? 'warning' : 'success',
       })
     );
   };
 
   const handleSaveNote = () => {
-    dispatch(saveOrderNote({ id: order.id, note: noteText }));
-    dispatch(
-      addToast({
-        title: 'Internal Note Saved',
-        description: `Kitchen note updated for ${order.id}.`,
-        variant: 'success',
-      })
-    );
+    dispatch(persistOrderNote({ id: order.id, note: noteText }));
   };
 
   return (

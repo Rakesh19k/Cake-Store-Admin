@@ -14,18 +14,18 @@ import {
   Truck,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { ACTIVE_DRIVER_ROUTES, IMAGES } from '../data/seedData';
+import { IMAGES } from '../constants/images';
 import { ArtisanalImage } from '../components/common/ArtisanalImage';
 import { StatusBadge } from '../components/common/StatusBadge';
 import { useAppDispatch, useAppSelector } from '../store';
 import {
+  persistBakersNote,
+  persistOrderStatus,
   setOrderSearch,
   setOrderStatusFilter,
   simulateIncomingOrder,
-  updateBakersNote,
-  updateOrderStatus,
 } from '../store/slices/ordersSlice';
-import { addToast, setNewOrderModalOpen } from '../store/slices/uiSlice';
+import { setNewOrderModalOpen } from '../store/slices/uiSlice';
 import { OrderStatus } from '../types';
 
 const STATUS_TABS: { key: OrderStatus | 'all'; label: string }[] = [
@@ -46,12 +46,13 @@ export const OrdersPage: React.FC = () => {
   const searchQuery = useAppSelector((s) => s.orders.searchQuery);
   const statusFilter = useAppSelector((s) => s.orders.statusFilter);
   const bakersNote = useAppSelector((s) => s.orders.bakersNote);
+  const driverRoutes = useAppSelector((s) => s.analytics.driverRoutes);
 
   const [page, setPage] = useState(1);
   const [editingNote, setEditingNote] = useState(false);
   const [noteDraft, setNoteDraft] = useState(bakersNote);
   const [selectedDriverId, setSelectedDriverId] = useState(
-    ACTIVE_DRIVER_ROUTES[0].id
+    driverRoutes[0]?.id || ''
   );
   const [showFilters, setShowFilters] = useState(true);
 
@@ -85,19 +86,11 @@ export const OrdersPage: React.FC = () => {
     .reduce((sum, o) => sum + o.total, 0);
 
   const activeDriver =
-    ACTIVE_DRIVER_ROUTES.find((d) => d.id === selectedDriverId) ||
-    ACTIVE_DRIVER_ROUTES[0];
+    driverRoutes.find((d) => d.id === selectedDriverId) || driverRoutes[0];
 
   const handleSaveNote = () => {
-    dispatch(updateBakersNote(noteDraft));
+    dispatch(persistBakersNote(noteDraft));
     setEditingNote(false);
-    dispatch(
-      addToast({
-        title: "Baker's Note Updated",
-        description: 'Kitchen prep advisory synced across stations.',
-        variant: 'success',
-      })
-    );
   };
 
   const handleAdvanceStatus = (
@@ -106,12 +99,13 @@ export const OrdersPage: React.FC = () => {
   ) => {
     e.stopPropagation();
     const nextStatus = e.target.value as OrderStatus;
-    dispatch(updateOrderStatus({ id, status: nextStatus }));
     dispatch(
-      addToast({
-        title: `Order ${id} Updated`,
-        description: `Status changed to ${nextStatus.replaceAll('_', ' ')}.`,
-        variant: 'info',
+      persistOrderStatus({
+        id,
+        status: nextStatus,
+        toastTitle: `Order ${id} Updated`,
+        toastDescription: `Status changed to ${nextStatus.replaceAll('_', ' ')}.`,
+        toastVariant: 'info',
       })
     );
   };
@@ -161,14 +155,14 @@ export const OrdersPage: React.FC = () => {
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <div className="liquid-glass-soft rounded-2xl p-5 sm:p-6 flex flex-col justify-between h-32">
           <span className="text-[11px] uppercase tracking-widest text-[#4a584d] dark:text-[#b7c4ba] font-semibold">
-            Total Orders Today
+            Total Orders
           </span>
           <div className="flex items-end justify-between">
             <span className="text-3xl font-serif text-[#1a241d] dark:text-[#f4f3ec] tabular-nums">
-              {15 + orders.length}
+              {orders.length}
             </span>
             <span className="text-xs font-bold text-[#1e654c] dark:text-[#6ee7b7]">
-              +12% ↑
+              Live DB
             </span>
           </div>
         </div>
@@ -483,7 +477,7 @@ export const OrdersPage: React.FC = () => {
                 </p>
               </div>
               <span className="px-3 py-1 rounded-full bg-[#1e654c] text-[11px] font-bold uppercase tracking-wider whitespace-nowrap">
-                {ACTIVE_DRIVER_ROUTES.length} Drivers Active
+                {driverRoutes.length} Drivers Active
               </span>
             </div>
 
@@ -497,21 +491,22 @@ export const OrdersPage: React.FC = () => {
                 <div className="flex items-center gap-2 text-xs font-semibold text-amber-200">
                   <MapPin className="w-4 h-4 shrink-0" />
                   <span>
-                    {activeDriver.driverName} · {activeDriver.zone} (ETA{' '}
-                    {activeDriver.etaMinutes}m)
+                    {activeDriver
+                      ? `${activeDriver.driverName} · ${activeDriver.zone} (ETA ${activeDriver.etaMinutes}m)`
+                      : 'No active routes'}
                   </span>
                 </div>
               </div>
             </div>
 
             <div className="grid grid-cols-3 gap-2">
-              {ACTIVE_DRIVER_ROUTES.map((drv) => (
+              {driverRoutes.map((drv) => (
                 <button
                   key={drv.id}
                   type="button"
                   onClick={() => setSelectedDriverId(drv.id)}
                   className={`p-2.5 rounded-xl text-left text-xs transition-all border ${
-                    selectedDriverId === drv.id
+                    activeDriver?.id === drv.id
                       ? 'bg-[#1e654c] border-emerald-300/40 text-white'
                       : 'bg-white/10 border-white/10 text-emerald-100/80 hover:bg-white/15'
                   }`}

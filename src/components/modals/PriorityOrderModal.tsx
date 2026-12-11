@@ -2,8 +2,8 @@ import React from 'react';
 import { BellRing, CheckCircle2, X, XCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../store';
-import { updateOrderStatus } from '../../store/slices/ordersSlice';
-import { addToast, setPriorityModalOpen } from '../../store/slices/uiSlice';
+import { persistOrderStatus } from '../../store/slices/ordersSlice';
+import { setPriorityModalOpen } from '../../store/slices/uiSlice';
 
 export const PriorityOrderModal: React.FC = () => {
   const isOpen = useAppSelector((s) => s.ui.priorityModalOpen);
@@ -21,27 +21,29 @@ export const PriorityOrderModal: React.FC = () => {
   if (!targetOrder) return null;
 
   const handleAccept = () => {
-    dispatch(updateOrderStatus({ id: targetOrder.id, status: 'baking' }));
-    dispatch(setPriorityModalOpen(false));
     dispatch(
-      addToast({
-        title: `Order ${targetOrder.id} Accepted`,
-        description: `${targetOrder.customerName}'s order moved to Baking deck.`,
-        variant: 'success',
+      persistOrderStatus({
+        id: targetOrder.id,
+        status: 'baking',
+        toastTitle: `Order ${targetOrder.id} Accepted`,
+        toastDescription: `${targetOrder.customerName}'s order moved to Baking deck.`,
+        toastVariant: 'success',
       })
     );
+    dispatch(setPriorityModalOpen(false));
   };
 
   const handleReject = () => {
-    dispatch(updateOrderStatus({ id: targetOrder.id, status: 'rejected' }));
-    dispatch(setPriorityModalOpen(false));
     dispatch(
-      addToast({
-        title: `Order ${targetOrder.id} Declined`,
-        description: 'Customer notification queued.',
-        variant: 'warning',
+      persistOrderStatus({
+        id: targetOrder.id,
+        status: 'rejected',
+        toastTitle: `Order ${targetOrder.id} Declined`,
+        toastDescription: 'Customer notification queued.',
+        toastVariant: 'warning',
       })
     );
+    dispatch(setPriorityModalOpen(false));
   };
 
   const handleInspect = () => {

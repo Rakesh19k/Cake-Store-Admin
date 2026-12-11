@@ -3,11 +3,10 @@ import { Save, Trash2, X } from 'lucide-react';
 import { Product, ProductCategory } from '../../types';
 import { useAppDispatch } from '../../store';
 import {
-  addProduct,
-  deleteProduct,
-  updateProduct,
+  persistCreateProduct,
+  persistDeleteProduct,
+  persistUpdateProduct,
 } from '../../store/slices/inventorySlice';
-import { addToast } from '../../store/slices/uiSlice';
 
 interface ProductFormModalProps {
   isOpen: boolean;
@@ -56,7 +55,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
 
     if (editingProduct) {
       dispatch(
-        updateProduct({
+        persistUpdateProduct({
           id: editingProduct.id,
           name: name.trim(),
           subtitle: subtitle.trim(),
@@ -66,16 +65,9 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
           stock: numericStock,
         })
       );
-      dispatch(
-        addToast({
-          title: 'Product Updated',
-          description: `${name.trim()} saved to inventory.`,
-          variant: 'success',
-        })
-      );
     } else {
       dispatch(
-        addProduct({
+        persistCreateProduct({
           name: name.trim(),
           subtitle: subtitle.trim(),
           sku: sku.trim(),
@@ -84,27 +76,13 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
           stock: numericStock,
         })
       );
-      dispatch(
-        addToast({
-          title: 'Product Added',
-          description: `${name.trim()} is now live in inventory.`,
-          variant: 'success',
-        })
-      );
     }
     onClose();
   };
 
   const handleDelete = () => {
     if (!editingProduct) return;
-    dispatch(deleteProduct(editingProduct.id));
-    dispatch(
-      addToast({
-        title: 'Product Removed',
-        description: `${editingProduct.name} removed from catalog.`,
-        variant: 'info',
-      })
-    );
+    dispatch(persistDeleteProduct(editingProduct.id, editingProduct.name));
     onClose();
   };
 

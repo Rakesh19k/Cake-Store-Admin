@@ -10,7 +10,6 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ORDER_FLOW_DATA } from '../../data/seedData';
 import { useAppSelector } from '../../store';
 
 type RangeKey = '7d' | '30d' | '90d';
@@ -20,13 +19,18 @@ export const OrderFlowChart: React.FC = () => {
   const [range, setRange] = useState<RangeKey>('7d');
   const [chartType, setChartType] = useState<ChartType>('bar');
   const themeMode = useAppSelector((s) => s.theme.mode);
+  const orderFlow = useAppSelector((s) => s.analytics.dashboard?.orderFlow);
 
-  const data = ORDER_FLOW_DATA[range];
+  const data = orderFlow?.[range] ?? [];
   const isDark = themeMode === 'dark';
 
   const primaryColor = isDark ? '#6ee7b7' : '#1e654c';
-  const secondaryColor = isDark ? 'rgba(234, 179, 84, 0.55)' : 'rgba(200, 138, 46, 0.42)';
-  const gridColor = isDark ? 'rgba(255, 255, 255, 0.07)' : 'rgba(30, 101, 76, 0.08)';
+  const secondaryColor = isDark
+    ? 'rgba(234, 179, 84, 0.55)'
+    : 'rgba(200, 138, 46, 0.42)';
+  const gridColor = isDark
+    ? 'rgba(255, 255, 255, 0.07)'
+    : 'rgba(30, 101, 76, 0.08)';
   const axisColor = isDark ? '#b7c4ba' : '#4a584d';
 
   return (
@@ -91,7 +95,11 @@ export const OrderFlowChart: React.FC = () => {
               data={data}
               margin={{ top: 8, right: 8, left: -18, bottom: 0 }}
             >
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={gridColor} />
+              <CartesianGrid
+                strokeDasharray="3 3"
+                vertical={false}
+                stroke={gridColor}
+              />
               <XAxis
                 dataKey="label"
                 axisLine={false}
@@ -104,12 +112,20 @@ export const OrderFlowChart: React.FC = () => {
                 tick={{ fill: axisColor, fontSize: 11 }}
               />
               <Tooltip
-                cursor={{ fill: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(30,101,76,0.06)' }}
+                cursor={{
+                  fill: isDark
+                    ? 'rgba(255,255,255,0.04)'
+                    : 'rgba(30,101,76,0.06)',
+                }}
                 contentStyle={{
-                  backgroundColor: isDark ? 'rgba(14, 25, 19, 0.94)' : 'rgba(255, 254, 249, 0.94)',
+                  backgroundColor: isDark
+                    ? 'rgba(14, 25, 19, 0.94)'
+                    : 'rgba(255, 254, 249, 0.94)',
                   backdropFilter: 'blur(16px)',
                   borderRadius: '14px',
-                  border: isDark ? '1px solid rgba(110,231,183,0.22)' : '1px solid rgba(30,101,76,0.18)',
+                  border: isDark
+                    ? '1px solid rgba(110,231,183,0.22)'
+                    : '1px solid rgba(30,101,76,0.18)',
                   color: isDark ? '#f4f3ec' : '#1a241d',
                   fontSize: '12px',
                   boxShadow: '0 12px 32px rgba(26,36,29,0.14)',
@@ -137,11 +153,23 @@ export const OrderFlowChart: React.FC = () => {
             >
               <defs>
                 <linearGradient id="revenueFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor={primaryColor} stopOpacity={0.45} />
-                  <stop offset="95%" stopColor={primaryColor} stopOpacity={0.02} />
+                  <stop
+                    offset="5%"
+                    stopColor={primaryColor}
+                    stopOpacity={0.45}
+                  />
+                  <stop
+                    offset="95%"
+                    stopColor={primaryColor}
+                    stopOpacity={0.02}
+                  />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={gridColor} />
+              <CartesianGrid
+                strokeDasharray="3 3"
+                vertical={false}
+                stroke={gridColor}
+              />
               <XAxis
                 dataKey="label"
                 axisLine={false}
@@ -155,12 +183,19 @@ export const OrderFlowChart: React.FC = () => {
                 tickFormatter={(v) => `$${v}`}
               />
               <Tooltip
-                formatter={(value, name) => [`$${Number(value ?? 0).toLocaleString()}`, String(name ?? '')]}
+                formatter={(value, name) => [
+                  `$${Number(value ?? 0).toLocaleString()}`,
+                  String(name ?? ''),
+                ]}
                 contentStyle={{
-                  backgroundColor: isDark ? 'rgba(14, 25, 19, 0.94)' : 'rgba(255, 254, 249, 0.94)',
+                  backgroundColor: isDark
+                    ? 'rgba(14, 25, 19, 0.94)'
+                    : 'rgba(255, 254, 249, 0.94)',
                   backdropFilter: 'blur(16px)',
                   borderRadius: '14px',
-                  border: isDark ? '1px solid rgba(110,231,183,0.22)' : '1px solid rgba(30,101,76,0.18)',
+                  border: isDark
+                    ? '1px solid rgba(110,231,183,0.22)'
+                    : '1px solid rgba(30,101,76,0.18)',
                   color: isDark ? '#f4f3ec' : '#1a241d',
                   fontSize: '12px',
                 }}
