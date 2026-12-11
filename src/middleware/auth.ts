@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import type { Request, Response, NextFunction } from 'express';
 import type { DecodedIdToken } from 'firebase-admin/auth';
 import { adminAuth } from '../lib/firebase-admin.ts';
@@ -63,4 +64,42 @@ export const requireAuth = async (
     res.status(401).json({ error: 'Unauthorized: Invalid token' });
     return;
   }
+};
+
+export const requireStorefrontKey = (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): void => {
+  const configuredKey = process.env.STOREFRONT_API_KEY?.trim();
+  if (!configuredKey) {
+    res.status(503).json({
+      error:
+        'Storefront API is unavailable: STOREFRONT_API_KEY is not configured on the server.',
+    });
+    return;
+  }
+
+  const providedKey = req.header('x-storefront-key')?.trim() ?? '';
+  if (!providedKey) {
+    res.status(401).json({
+      error: 'Unauthorized: Missing x-storefront-key header.',
+    });
+    return;
+  }
+
+  const expectedBuf = Buffer.from(configuredKey, 'utf8');
+  const providedBuf = Buffer.from(providedKey, 'utf8');
+
+  if (
+    expectedBuf.length !== providedBuf.length ||
+    !crypto.timingSafeEqual(expectedBuf, providedBuf)
+  ) {
+    res.status(401).json({
+      error: 'Unauthorized: Invalid x-storefront-key header.',
+    });
+    return;
+  }
+
+  next();
 };

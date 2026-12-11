@@ -1,4 +1,4 @@
-import { asc, desc, eq, sql } from 'drizzle-orm';
+import { asc, desc, eq, inArray, sql } from 'drizzle-orm';
 import {
   ACTIVE_DRIVER_ROUTES,
   INITIAL_CUSTOMERS,
@@ -992,22 +992,32 @@ export async function createProductRecord(input: {
 }): Promise<Product> {
   try {
     const id = `prod-${Date.now()}`;
+    const image =
+      input.category === 'Bouquets'
+        ? IMAGES.midnightPeonies
+        : IMAGES.roseLychee;
+    const slug = slugifyName(input.name, id);
     const inserted = await db
       .insert(products)
       .values({
         id,
         name: input.name,
         subtitle: input.subtitle || 'Artisanal Creation',
+        slug,
+        description: `${input.subtitle || 'Artisanal Creation'}. Handcrafted to order in our boutique pastry atelier.`,
         sku: input.sku || `SC-${Math.floor(100 + Math.random() * 900)}`,
         category: input.category,
         price: input.price,
         stock: input.stock,
         maxStock: Math.max(input.stock, 20),
         soldThisWeek: 0,
-        image:
-          input.category === 'Bouquets'
-            ? IMAGES.midnightPeonies
-            : IMAGES.roseLychee,
+        image,
+        gallery: [image],
+        flavours: defaultFlavoursForCategory(input.category),
+        sizes: defaultSizesForCategory(input.category),
+        rating: 5.0,
+        reviewCount: 0,
+        isActive: true,
       })
       .returning();
 
@@ -1132,5 +1142,550 @@ export async function updateUserPreferencesRecord(
     return updatedUser[0];
   } catch (error) {
     throw sanitizeDbError('Failed to update user preferences', error);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Storefront Integration Queries                                             */
+/* -------------------------------------------------------------------------- */
+
+function slugifyName(name: string, fallbackId: string): string {
+  const base = name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return base || fallbackId.toLowerCase();
+}
+
+function defaultFlavoursForCategory(category: string): string[] {
+  return category === 'Bouquets'
+    ? ['Seasonal Peonies', 'Garden Roses', 'Wild Eucalyptus']
+    : ['Rose & Lychee', 'Pistachio Cream', 'Madagascar Vanilla'];
+}
+
+function defaultSizesForCategory(category: string): string[] {
+  return category === 'Bouquets'
+    ? ['Petite Posy', 'Signature Wrap', 'Grand Atelier']
+    : ['6" (Serves 8-10)', '8" (Serves 14-18)', '2-Tier Couture'];
+}
+
+function normalizePhoneDigits(phone: string): string {
+  const digits = phone.replace(/\D/g, '');
+  return digits.length > 10 ? digits.slice(-10) : digits;
+}
+
+function deriveInitials(name: string): string {
+  return (
+    name
+      .trim()
+      .split(/\s+/)
+      .map((part) => part[0])
+      .join('')
+      .slice(0, 2)
+      .toUpperCase() || 'GC'
+  );
+}
+
+function buildTrackingStage(status: OrderStatus, timeline: TimelineEvent[]) {
+  const stageMeta: Record<
+    OrderStatus,
+    { step: number; label: string; description: string }
+  > = {
+    pending: {
+      step: 1,
+      label: 'Order Received',
+      description: 'Confirmed by our boutique concierge and queued for preparation.',
+    },
+    baking: {
+      step: 2,
+      label: 'Baking In Progress',
+      description: 'Handcrafted in our kitchen and entering finishing touches.',
+    },
+    out_for_delivery: {
+      step: 3,
+      label: 'Out for Delivery',
+      description: 'Chilled artisanal courier is en route to your address.',
+    },
+    completed: {
+      step: 4,
+      label: 'Delivered & Completed',
+      description: 'Delivered and signed in pristine condition.',
+    },
+    rejected: {
+      step: 0,
+      label: 'Order Declined',
+      description: 'Removed from active kitchen schedule.',
+    },
+  };
+
+  const meta = stageMeta[status] ?? stageMeta.pending;
+  return {
+    ...meta,
+    timeline,
+  };
+}
+
+function mapStorefrontProduct(row: typeof products.$inferSelect) {
+  const stockStatus =
+    row.stock <= 0 ? 'out_of_stock' : row.stock <= 3 ? 'low_stock' : 'in_stock';
+
+  return {
+    id: row.id,
+    slug: row.slug || slugifyName(row.name, row.id),
+    name: row.name,
+    subtitle: row.subtitle,
+    sku: row.sku,
+    description:
+      row.description ||
+      `${row.subtitle}. Handcrafted to order in our boutique kitchen using seasonal botanicals and French butter.`,
+    price: row.price,
+    originalPrice: row.originalPrice ?? null,
+    category: row.category,
+    image: row.image,
+    gallery: row.gallery && row.gallery.length > 0 ? row.gallery : [row.image],
+    flavours:
+      row.flavours && row.flavours.length > 0
+        ? row.flavours
+        : defaultFlavoursForCategory(row.category),
+    sizes:
+      row.sizes && row.sizes.length > 0
+        ? row.sizes
+        : defaultSizesForCategory(row.category),
+    rating: row.rating,
+    reviewCount: row.reviewCount,
+    stock: row.stock,
+    inStock: row.stock > 0,
+    status: stockStatus,
+  };
+}
+
+function mapStorefrontCustomer(row: typeof customers.$inferSelect) {
+  return {
+    id: row.id,
+    name: row.name,
+    initials: row.initials,
+    email: row.email,
+    phone: row.phone,
+    address: row.address,
+    city: row.city,
+    postalCode: row.postalCode,
+    totalOrders: row.totalOrders,
+    lifetimeSpend: row.lifetimeSpend,
+    lastOrderDate: row.lastOrderDate,
+    tier: row.tier,
+    favoriteItem: row.favoriteItem,
+  };
+}
+
+function mapStorefrontOrder(row: typeof orders.$inferSelect) {
+  const status = (row.status || 'pending') as OrderStatus;
+  const timeline = (row.timeline ?? []) as TimelineEvent[];
+  const items = (row.items ?? []) as OrderItem[];
+  const computedSubtotal =
+    row.subtotal > 0
+      ? row.subtotal
+      : Number(
+          items
+            .reduce((sum, item) => sum + item.price * item.quantity, 0)
+            .toFixed(2)
+        );
+
+  return {
+    id: row.id,
+    orderNumber: row.id,
+    customerId: row.customerId,
+    recipientName: row.customerName,
+    customerName: row.customerName,
+    customerPhone: row.customerPhone,
+    customerEmail: row.customerEmail,
+    shippingAddress: row.deliveryAddress,
+    deliveryVenue: row.deliveryVenue,
+    deliveryDate: row.scheduledDelivery,
+    deliveryWindow: row.deliveryWindow,
+    paymentMethod: row.paymentMethod,
+    subtotal: computedSubtotal,
+    deliveryFee: row.deliveryFee,
+    discount: row.discount,
+    total: row.total,
+    specialInstructions: row.specialInstructions,
+    status,
+    trackingStage: buildTrackingStage(status, timeline),
+    isPriority: row.isPriority,
+    items,
+    timeline,
+    createdAt: row.createdAt ? row.createdAt.toISOString() : null,
+  };
+}
+
+export async function getStorefrontProducts() {
+  try {
+    const rows = await db
+      .select()
+      .from(products)
+      .where(eq(products.isActive, true))
+      .orderBy(desc(products.soldThisWeek), desc(products.createdAt));
+
+    return rows.map(mapStorefrontProduct);
+  } catch (error) {
+    throw sanitizeDbError('Failed to fetch storefront products', error);
+  }
+}
+
+export async function upsertStorefrontCustomer(input: {
+  name: string;
+  phone: string;
+  email?: string;
+  address?: string;
+  city?: string;
+  postalCode?: string;
+}) {
+  try {
+    const targetDigits = normalizePhoneDigits(input.phone);
+    const allCustomers = await db.select().from(customers);
+    const matched = allCustomers.find((c) => {
+      const candidateDigits = normalizePhoneDigits(c.phone);
+      if (targetDigits && candidateDigits) {
+        return targetDigits === candidateDigits;
+      }
+      return c.phone.trim().toLowerCase() === input.phone.trim().toLowerCase();
+    });
+
+    if (matched) {
+      const updated = await db
+        .update(customers)
+        .set({
+          name: input.name.trim(),
+          initials: deriveInitials(input.name),
+          phone: input.phone.trim(),
+          email: input.email?.trim() || matched.email,
+          address: input.address?.trim() ?? matched.address,
+          city: input.city?.trim() || matched.city,
+          postalCode: input.postalCode?.trim() ?? matched.postalCode,
+        })
+        .where(eq(customers.id, matched.id))
+        .returning();
+
+      return {
+        created: false,
+        customer: mapStorefrontCustomer(updated[0]),
+      };
+    }
+
+    const id = `cust-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`;
+    const inserted = await db
+      .insert(customers)
+      .values({
+        id,
+        name: input.name.trim(),
+        initials: deriveInitials(input.name),
+        email: input.email?.trim() || 'guest@sonalicakes.com',
+        phone: input.phone.trim(),
+        address: input.address?.trim() || '',
+        city: input.city?.trim() || 'New York, NY',
+        postalCode: input.postalCode?.trim() || '',
+        totalOrders: 0,
+        lifetimeSpend: 0,
+        lastOrderDate: 'New',
+        tier: 'Seasonal Patron',
+        favoriteItem: 'Artisanal Selection',
+      })
+      .returning();
+
+    return {
+      created: true,
+      customer: mapStorefrontCustomer(inserted[0]),
+    };
+  } catch (error) {
+    throw sanitizeDbError('Failed to upsert storefront customer', error);
+  }
+}
+
+export async function getStorefrontOrdersByPhone(phone: string) {
+  try {
+    const targetDigits = normalizePhoneDigits(phone);
+    const trimmedLower = phone.trim().toLowerCase();
+    const rows = await db
+      .select()
+      .from(orders)
+      .orderBy(desc(orders.createdAt));
+
+    const matched = rows.filter((row) => {
+      const rowDigits = normalizePhoneDigits(row.customerPhone);
+      if (targetDigits && rowDigits) {
+        return rowDigits === targetDigits;
+      }
+      return row.customerPhone.trim().toLowerCase() === trimmedLower;
+    });
+
+    return matched.map(mapStorefrontOrder);
+  } catch (error) {
+    throw sanitizeDbError('Failed to fetch orders for customer phone', error);
+  }
+}
+
+export async function getStorefrontOrderById(idOrNumber: string) {
+  try {
+    const raw = idOrNumber.trim();
+    const candidates = raw.startsWith('#') ? [raw] : [raw, `#${raw}`];
+    const rows = await db
+      .select()
+      .from(orders)
+      .where(inArray(orders.id, candidates))
+      .limit(1);
+
+    if (rows.length === 0) return null;
+    return mapStorefrontOrder(rows[0]);
+  } catch (error) {
+    throw sanitizeDbError('Failed to fetch storefront order', error);
+  }
+}
+
+export interface StorefrontOrderItemInput {
+  productId?: string;
+  name?: string;
+  description?: string;
+  quantity: number;
+  price?: number;
+  image?: string;
+  flavour?: string;
+  size?: string;
+  tags?: string[];
+}
+
+export async function createStorefrontOrder(input: {
+  recipientName: string;
+  customerPhone: string;
+  customerEmail?: string;
+  shippingAddress: string;
+  city?: string;
+  postalCode?: string;
+  deliveryVenue?: string;
+  deliveryDate: string;
+  deliveryWindow?: string;
+  paymentMethod?: string;
+  subtotal?: number;
+  deliveryFee?: number;
+  discount?: number;
+  total?: number;
+  specialInstructions?: string;
+  isPriority?: boolean;
+  items: StorefrontOrderItemInput[];
+}) {
+  try {
+    const productIds = input.items
+      .map((item) => item.productId?.trim())
+      .filter((id): id is string => Boolean(id));
+
+    const catalogRows =
+      productIds.length > 0
+        ? await db
+            .select()
+            .from(products)
+            .where(inArray(products.id, productIds))
+        : [];
+    const catalogById = new Map(catalogRows.map((p) => [p.id, p]));
+
+    const resolvedItems: OrderItem[] = input.items.map((item, idx) => {
+      const matchedProduct = item.productId
+        ? catalogById.get(item.productId.trim())
+        : undefined;
+      const itemName =
+        item.name?.trim() ||
+        matchedProduct?.name ||
+        `Artisanal Creation ${idx + 1}`;
+      const unitPrice =
+        typeof item.price === 'number' && Number.isFinite(item.price)
+          ? Number(item.price.toFixed(2))
+          : matchedProduct?.price ?? 0;
+      const optionParts = [item.size, item.flavour].filter(Boolean);
+      const description =
+        item.description?.trim() ||
+        (optionParts.length > 0
+          ? optionParts.join(' · ')
+          : matchedProduct?.subtitle || 'Artisanal boutique preparation');
+      const tags =
+        item.tags && item.tags.length > 0
+          ? item.tags
+          : optionParts.length > 0
+            ? optionParts.map((s) => String(s))
+            : ['Storefront Order'];
+
+      return {
+        id: matchedProduct?.id ?? `item-${Date.now()}-${idx + 1}`,
+        name: itemName,
+        description,
+        quantity: item.quantity,
+        price: unitPrice,
+        image:
+          item.image?.trim() ||
+          matchedProduct?.image ||
+          IMAGES.roseLychee,
+        tags,
+      };
+    });
+
+    const computedSubtotal = Number(
+      resolvedItems
+        .reduce((sum, item) => sum + item.price * item.quantity, 0)
+        .toFixed(2)
+    );
+    const subtotal =
+      typeof input.subtotal === 'number' && Number.isFinite(input.subtotal)
+        ? Number(input.subtotal.toFixed(2))
+        : computedSubtotal;
+    const deliveryFee =
+      typeof input.deliveryFee === 'number' && Number.isFinite(input.deliveryFee)
+        ? Number(Math.max(0, input.deliveryFee).toFixed(2))
+        : 0;
+    const discount =
+      typeof input.discount === 'number' && Number.isFinite(input.discount)
+        ? Number(Math.max(0, input.discount).toFixed(2))
+        : 0;
+    const total =
+      typeof input.total === 'number' && Number.isFinite(input.total)
+        ? Number(Math.max(0, input.total).toFixed(2))
+        : Number(Math.max(0, subtotal + deliveryFee - discount).toFixed(2));
+
+    const { customer } = await upsertStorefrontCustomer({
+      name: input.recipientName,
+      phone: input.customerPhone,
+      email: input.customerEmail,
+      address: input.shippingAddress,
+      city: input.city,
+      postalCode: input.postalCode,
+    });
+
+    const todayLabel = new Date().toLocaleDateString('en-US', {
+      month: 'short',
+      day: '2-digit',
+      year: 'numeric',
+    });
+
+    await db
+      .update(customers)
+      .set({
+        totalOrders: customer.totalOrders + 1,
+        lifetimeSpend: Number((customer.lifetimeSpend + total).toFixed(2)),
+        lastOrderDate: todayLabel,
+        favoriteItem: resolvedItems[0]?.name || customer.favoriteItem,
+      })
+      .where(eq(customers.id, customer.id));
+
+    for (const item of input.items) {
+      if (item.productId) {
+        const prod = catalogById.get(item.productId.trim());
+        if (prod) {
+          const nextStock = Math.max(0, prod.stock - item.quantity);
+          const nextSold = prod.soldThisWeek + item.quantity;
+          prod.stock = nextStock;
+          prod.soldThisWeek = nextSold;
+          await db
+            .update(products)
+            .set({
+              stock: nextStock,
+              soldThisWeek: nextSold,
+            })
+            .where(eq(products.id, prod.id));
+        }
+      }
+    }
+
+    const existingCountRow = await db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(orders);
+    let candidateSuffix = 9045 + (existingCountRow[0]?.count ?? 0);
+    let orderId = `#SC-${candidateSuffix}`;
+    const collision = await db
+      .select({ id: orders.id })
+      .from(orders)
+      .where(eq(orders.id, orderId))
+      .limit(1);
+    if (collision.length > 0) {
+      orderId = `#SC-${candidateSuffix}-${Math.floor(10 + Math.random() * 89)}`;
+    }
+
+    const firstItem = resolvedItems[0];
+    const totalQty = resolvedItems.reduce((s, i) => s + i.quantity, 0);
+    const summaryItem =
+      resolvedItems.length === 1
+        ? firstItem.quantity > 1
+          ? `${firstItem.name} (x${firstItem.quantity})`
+          : firstItem.name
+        : `${firstItem.name} + ${resolvedItems.length - 1} more (${totalQty} items)`;
+
+    const scheduledDisplay = input.deliveryWindow?.trim()
+      ? `${input.deliveryDate.trim()} · ${input.deliveryWindow.trim()}`
+      : input.deliveryDate.trim();
+
+    const timeline: TimelineEvent[] = [
+      {
+        id: 't1',
+        title: 'Order Received',
+        timestamp: 'Just now',
+        description: 'Placed via Sonali Cakes online storefront.',
+        completed: true,
+      },
+      {
+        id: 't2',
+        title: 'Ingredients Sourced',
+        timestamp: 'Queued',
+        description: 'Awaiting kitchen & pantry allocation.',
+        completed: false,
+        active: true,
+      },
+      {
+        id: 't3',
+        title: 'Baking In Progress',
+        timestamp: 'Scheduled',
+        description: 'Oven slot pending baker confirmation.',
+        completed: false,
+      },
+      {
+        id: 't4',
+        title: 'Scheduled for Delivery',
+        timestamp: scheduledDisplay,
+        description: 'Chilled courier delivery.',
+        completed: false,
+      },
+    ];
+
+    const inserted = await db
+      .insert(orders)
+      .values({
+        id: orderId,
+        customerId: customer.id,
+        customerName: input.recipientName.trim(),
+        customerInitials: deriveInitials(input.recipientName),
+        customerEmail:
+          input.customerEmail?.trim() || customer.email || 'guest@sonalicakes.com',
+        customerPhone: input.customerPhone.trim(),
+        collectionTitle: firstItem.name,
+        summaryItem,
+        dateDisplay: 'Just now',
+        scheduledDelivery: scheduledDisplay,
+        deliveryWindow: input.deliveryWindow?.trim() || '',
+        deliveryVenue: input.deliveryVenue?.trim() || 'Online Storefront Delivery',
+        deliveryAddress: input.shippingAddress.trim(),
+        distanceMiles: 4.5,
+        routeLabel: 'ATELIER DIRECT',
+        paymentMethod: input.paymentMethod?.trim() || 'Card',
+        subtotal,
+        deliveryFee,
+        discount,
+        total,
+        status: 'pending',
+        internalNote:
+          input.specialInstructions?.trim() ||
+          'Online storefront order awaiting kitchen confirmation.',
+        specialInstructions: input.specialInstructions?.trim() || '',
+        isPriority: Boolean(input.isPriority) || total >= 150,
+        items: resolvedItems,
+        timeline,
+      })
+      .returning();
+
+    return mapStorefrontOrder(inserted[0]);
+  } catch (error) {
+    throw sanitizeDbError('Failed to create storefront order', error);
   }
 }
