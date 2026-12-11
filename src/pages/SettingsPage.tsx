@@ -40,10 +40,10 @@ export const SettingsPage: React.FC = () => {
   return (
     <div className="space-y-8 max-w-4xl">
       <header>
-        <h2 className="font-serif text-3xl sm:text-4xl text-[#0f1f30] dark:text-[#eff6fc]">
+        <h2 className="font-serif text-3xl sm:text-4xl text-[#1a241d] dark:text-[#f4f3ec]">
           Portal Settings
         </h2>
-        <p className="text-sm text-[#41566c] dark:text-[#b8cadc] mt-1">
+        <p className="text-sm text-[#4a584d] dark:text-[#b7c4ba] mt-1">
           Appearance theme, pastry studio capacity, and account preferences.
         </p>
       </header>
@@ -51,11 +51,11 @@ export const SettingsPage: React.FC = () => {
       {/* Theme Appearance Card */}
       <section className="liquid-glass rounded-3xl p-6 sm:p-8 space-y-5">
         <div>
-          <h3 className="font-serif text-xl text-[#0f1f30] dark:text-[#eff6fc]">
+          <h3 className="font-serif text-xl text-[#1a241d] dark:text-[#f4f3ec]">
             Appearance &amp; Liquid Glass Theme
           </h3>
-          <p className="text-xs text-[#41566c] dark:text-[#b8cadc] mt-1">
-            Switch between Coastal Mist Light and Midnight Sapphire Dark modes.
+          <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba] mt-1">
+            Switch between Pistachio Cream Light and Cypress Velvet Dark modes.
           </p>
         </div>
 
@@ -66,13 +66,13 @@ export const SettingsPage: React.FC = () => {
             className={`p-5 rounded-2xl text-left flex items-center gap-4 border transition-all min-h-[68px] ${
               themeMode === 'light'
                 ? 'liquid-glass-accent text-white border-transparent'
-                : 'liquid-glass-soft text-[#0f1f30] dark:text-[#eff6fc]'
+                : 'liquid-glass-soft text-[#1a241d] dark:text-[#f4f3ec]'
             }`}
           >
             <Sun className="w-5 h-5 shrink-0" />
             <div>
-              <p className="font-bold text-sm">Coastal Mist Glass</p>
-              <p className="text-xs opacity-80">Frosted ice &amp; ocean sapphire</p>
+              <p className="font-bold text-sm">Pistachio Cream Glass</p>
+              <p className="text-xs opacity-80">Warm champagne &amp; sage emerald</p>
             </div>
           </button>
 
@@ -82,13 +82,13 @@ export const SettingsPage: React.FC = () => {
             className={`p-5 rounded-2xl text-left flex items-center gap-4 border transition-all min-h-[68px] ${
               themeMode === 'dark'
                 ? 'liquid-glass-accent text-white border-transparent'
-                : 'liquid-glass-soft text-[#0f1f30] dark:text-[#eff6fc]'
+                : 'liquid-glass-soft text-[#1a241d] dark:text-[#f4f3ec]'
             }`}
           >
             <Moon className="w-5 h-5 shrink-0" />
             <div>
-              <p className="font-bold text-sm">Midnight Sapphire Glass</p>
-              <p className="text-xs opacity-80">Deep navy &amp; glacier sky</p>
+              <p className="font-bold text-sm">Cypress Velvet Glass</p>
+              <p className="text-xs opacity-80">Deep forest &amp; pistachio mint</p>
             </div>
           </button>
         </div>
@@ -100,7 +100,7 @@ export const SettingsPage: React.FC = () => {
         className="liquid-glass rounded-3xl p-6 sm:p-8 space-y-6"
       >
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-2xl overflow-hidden border border-[#0f5a8a]/20 shrink-0">
+          <div className="w-16 h-16 rounded-2xl overflow-hidden border border-[#1e654c]/20 shrink-0">
             <ArtisanalImage
               src={user.avatar}
               alt={user.name}
@@ -108,10 +108,10 @@ export const SettingsPage: React.FC = () => {
             />
           </div>
           <div>
-            <h3 className="font-serif text-xl text-[#0f1f30] dark:text-[#eff6fc]">
+            <h3 className="font-serif text-xl text-[#1a241d] dark:text-[#f4f3ec]">
               Chef Profile
             </h3>
-            <p className="text-xs text-[#41566c] dark:text-[#b8cadc]">
+            <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba]">
               Displayed on order tickets and internal baker notes.
             </p>
           </div>
@@ -119,40 +119,40 @@ export const SettingsPage: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-[#41566c] dark:text-[#b8cadc] mb-1.5">
+            <label className="block text-xs font-semibold text-[#4a584d] dark:text-[#b7c4ba] mb-1.5">
               Display Name
             </label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#0f5a8a]/15 dark:border-white/15 text-sm text-[#0f1f30] dark:text-[#eff6fc]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#1e654c]/15 dark:border-white/15 text-sm text-[#1a241d] dark:text-[#f4f3ec]"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#41566c] dark:text-[#b8cadc] mb-1.5">
+            <label className="block text-xs font-semibold text-[#4a584d] dark:text-[#b7c4ba] mb-1.5">
               Title / Role
             </label>
             <input
               type="text"
               value={role}
               onChange={(e) => setRole(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#0f5a8a]/15 dark:border-white/15 text-sm text-[#0f1f30] dark:text-[#eff6fc]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#1e654c]/15 dark:border-white/15 text-sm text-[#1a241d] dark:text-[#f4f3ec]"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#41566c] dark:text-[#b8cadc] mb-1.5">
+            <label className="block text-xs font-semibold text-[#4a584d] dark:text-[#b7c4ba] mb-1.5">
               Portal Email
             </label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#0f5a8a]/15 dark:border-white/15 text-sm text-[#0f1f30] dark:text-[#eff6fc]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#1e654c]/15 dark:border-white/15 text-sm text-[#1a241d] dark:text-[#f4f3ec]"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#41566c] dark:text-[#b8cadc] mb-1.5">
+            <label className="block text-xs font-semibold text-[#4a584d] dark:text-[#b7c4ba] mb-1.5">
               Daily Oven Capacity (Orders)
             </label>
             <input
@@ -161,7 +161,7 @@ export const SettingsPage: React.FC = () => {
               max={120}
               value={dailyOvenCap}
               onChange={(e) => setDailyOvenCap(Number(e.target.value))}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#0f5a8a]/15 dark:border-white/15 text-sm tabular-nums text-[#0f1f30] dark:text-[#eff6fc]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#1e654c]/15 dark:border-white/15 text-sm tabular-nums text-[#1a241d] dark:text-[#f4f3ec]"
             />
           </div>
         </div>
@@ -174,13 +174,13 @@ export const SettingsPage: React.FC = () => {
               onChange={(e) =>
                 dispatch(setLiveOrderAlertsEnabled(e.target.checked))
               }
-              className="w-5 h-5 accent-[#0f5a8a] shrink-0"
+              className="w-5 h-5 accent-[#1e654c] shrink-0"
             />
             <div>
-              <p className="text-sm font-semibold text-[#0f1f30] dark:text-[#eff6fc]">
+              <p className="text-sm font-semibold text-[#1a241d] dark:text-[#f4f3ec]">
                 Live New Order Toast Alerts
               </p>
-              <p className="text-xs text-[#41566c] dark:text-[#b8cadc]">
+              <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba]">
                 Display liquid glass toast notifications whenever a new boutique order arrives.
               </p>
             </div>
@@ -188,7 +188,7 @@ export const SettingsPage: React.FC = () => {
           <button
             type="button"
             onClick={() => dispatch(simulateIncomingOrder())}
-            className="px-3.5 py-2 rounded-xl liquid-glass text-xs font-semibold text-[#0f5a8a] dark:text-[#7dd3fc] flex items-center gap-1.5 whitespace-nowrap shrink-0 min-h-[38px]"
+            className="px-3.5 py-2 rounded-xl liquid-glass text-xs font-semibold text-[#1e654c] dark:text-[#6ee7b7] flex items-center gap-1.5 whitespace-nowrap shrink-0 min-h-[38px]"
           >
             <BellRing className="w-3.5 h-3.5" />
             Test Order Toast
@@ -202,7 +202,7 @@ export const SettingsPage: React.FC = () => {
               dispatch(logout());
               navigate('/login');
             }}
-            className="px-4 py-2.5 rounded-xl border border-[#0f5a8a]/25 dark:border-white/15 text-sm font-semibold text-[#0f5a8a] dark:text-[#7dd3fc] flex items-center gap-2 hover:bg-[#0f5a8a]/10 min-h-[44px]"
+            className="px-4 py-2.5 rounded-xl border border-[#1e654c]/25 dark:border-white/15 text-sm font-semibold text-[#1e654c] dark:text-[#6ee7b7] flex items-center gap-2 hover:bg-[#1e654c]/10 min-h-[44px]"
           >
             <LogOut className="w-4 h-4" />
             Sign Out to Login Screen

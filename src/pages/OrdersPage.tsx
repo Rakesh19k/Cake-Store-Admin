@@ -121,10 +121,10 @@ export const OrdersPage: React.FC = () => {
       {/* Header */}
       <header className="flex flex-col md:flex-row md:items-end justify-between gap-5">
         <div>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#0f5a8a] dark:text-[#7dd3fc] tracking-tight">
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#1e654c] dark:text-[#6ee7b7] tracking-tight">
             Order Management
           </h2>
-          <p className="text-sm text-[#41566c] dark:text-[#b8cadc] mt-1.5 max-w-md">
+          <p className="text-sm text-[#4a584d] dark:text-[#b7c4ba] mt-1.5 max-w-md">
             Oversee artisanal cake creations and floral arrangements in progress.
           </p>
         </div>
@@ -133,7 +133,7 @@ export const OrdersPage: React.FC = () => {
           <button
             type="button"
             onClick={() => dispatch(simulateIncomingOrder())}
-            className="liquid-glass px-4 py-2.5 rounded-xl text-sm font-semibold text-[#0f5a8a] dark:text-[#7dd3fc] flex items-center gap-2 min-h-[44px] whitespace-nowrap hover:brightness-105 active:scale-[0.98] transition-all"
+            className="liquid-glass px-4 py-2.5 rounded-xl text-sm font-semibold text-[#1e654c] dark:text-[#6ee7b7] flex items-center gap-2 min-h-[44px] whitespace-nowrap hover:brightness-105 active:scale-[0.98] transition-all"
           >
             <BellRing className="w-4 h-4" />
             Simulate Incoming Order
@@ -141,7 +141,7 @@ export const OrdersPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowFilters((v) => !v)}
-            className="liquid-glass px-5 py-2.5 rounded-xl text-sm font-semibold text-[#0f5a8a] dark:text-[#7dd3fc] flex items-center gap-2 min-h-[44px] whitespace-nowrap"
+            className="liquid-glass px-5 py-2.5 rounded-xl text-sm font-semibold text-[#1e654c] dark:text-[#6ee7b7] flex items-center gap-2 min-h-[44px] whitespace-nowrap"
           >
             <Filter className="w-4 h-4" />
             Filter
@@ -160,52 +160,52 @@ export const OrdersPage: React.FC = () => {
       {/* Metrics Bento Row */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <div className="liquid-glass-soft rounded-2xl p-5 sm:p-6 flex flex-col justify-between h-32">
-          <span className="text-[11px] uppercase tracking-widest text-[#41566c] dark:text-[#b8cadc] font-semibold">
+          <span className="text-[11px] uppercase tracking-widest text-[#4a584d] dark:text-[#b7c4ba] font-semibold">
             Total Orders Today
           </span>
           <div className="flex items-end justify-between">
-            <span className="text-3xl font-serif text-[#0f1f30] dark:text-[#eff6fc] tabular-nums">
+            <span className="text-3xl font-serif text-[#1a241d] dark:text-[#f4f3ec] tabular-nums">
               {15 + orders.length}
             </span>
-            <span className="text-xs font-bold text-[#0f5a8a] dark:text-[#7dd3fc]">
+            <span className="text-xs font-bold text-[#1e654c] dark:text-[#6ee7b7]">
               +12% ↑
             </span>
           </div>
         </div>
 
-        <div className="liquid-glass rounded-2xl p-5 sm:p-6 flex flex-col justify-between h-32 bg-sky-200/35 dark:bg-sky-600/20">
-          <span className="text-[11px] uppercase tracking-widest text-[#41566c] dark:text-[#b8cadc] font-semibold">
+        <div className="liquid-glass rounded-2xl p-5 sm:p-6 flex flex-col justify-between h-32 bg-emerald-200/35 dark:bg-emerald-600/20">
+          <span className="text-[11px] uppercase tracking-widest text-[#4a584d] dark:text-[#b7c4ba] font-semibold">
             Baking Now
           </span>
           <div className="flex items-end justify-between">
-            <span className="text-3xl font-serif text-[#0f1f30] dark:text-[#eff6fc] tabular-nums">
+            <span className="text-3xl font-serif text-[#1a241d] dark:text-[#f4f3ec] tabular-nums">
               0{bakingCount}
             </span>
-            <Flame className="w-5 h-5 text-[#0f5a8a] dark:text-[#7dd3fc]" />
+            <Flame className="w-5 h-5 text-[#c88a2e] dark:text-amber-300" />
           </div>
         </div>
 
         <div className="liquid-glass-soft rounded-2xl p-5 sm:p-6 flex flex-col justify-between h-32">
-          <span className="text-[11px] uppercase tracking-widest text-[#41566c] dark:text-[#b8cadc] font-semibold">
+          <span className="text-[11px] uppercase tracking-widest text-[#4a584d] dark:text-[#b7c4ba] font-semibold">
             Awaiting Delivery
           </span>
           <div className="flex items-end justify-between">
-            <span className="text-3xl font-serif text-[#0f1f30] dark:text-[#eff6fc] tabular-nums">
+            <span className="text-3xl font-serif text-[#1a241d] dark:text-[#f4f3ec] tabular-nums">
               0{deliveryCount}
             </span>
-            <Truck className="w-5 h-5 text-[#41566c] dark:text-[#b8cadc]" />
+            <Truck className="w-5 h-5 text-[#4a584d] dark:text-[#b7c4ba]" />
           </div>
         </div>
 
-        <div className="liquid-glass rounded-2xl p-5 sm:p-6 flex flex-col justify-between h-32 bg-teal-200/35 dark:bg-teal-700/25">
-          <span className="text-[11px] uppercase tracking-widest text-[#41566c] dark:text-[#b8cadc] font-semibold">
+        <div className="liquid-glass rounded-2xl p-5 sm:p-6 flex flex-col justify-between h-32 bg-amber-200/35 dark:bg-amber-700/20">
+          <span className="text-[11px] uppercase tracking-widest text-[#4a584d] dark:text-[#b7c4ba] font-semibold">
             Revenue Total
           </span>
           <div className="flex items-end justify-between">
-            <span className="text-2xl sm:text-3xl font-serif text-[#0f1f30] dark:text-[#eff6fc] tabular-nums">
+            <span className="text-2xl sm:text-3xl font-serif text-[#1a241d] dark:text-[#f4f3ec] tabular-nums">
               ${revenueToday.toLocaleString()}
             </span>
-            <span className="text-xs font-bold text-[#0d9488] dark:text-[#5eead4]">
+            <span className="text-xs font-bold text-[#b7791f] dark:text-amber-300">
               Peak
             </span>
           </div>
@@ -227,7 +227,7 @@ export const OrdersPage: React.FC = () => {
                 className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap shrink-0 min-h-[38px] ${
                   statusFilter === tab.key
                     ? 'liquid-glass-accent text-white'
-                    : 'text-[#41566c] dark:text-[#b8cadc] hover:bg-white/50 dark:hover:bg-white/5'
+                    : 'text-[#4a584d] dark:text-[#b7c4ba] hover:bg-white/50 dark:hover:bg-white/5'
                 }`}
               >
                 {tab.label}
@@ -236,7 +236,7 @@ export const OrdersPage: React.FC = () => {
           </div>
 
           <div className="relative w-full md:w-64">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#41566c] dark:text-[#b8cadc]" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#4a584d] dark:text-[#b7c4ba]" />
             <input
               type="text"
               value={searchQuery}
@@ -245,7 +245,7 @@ export const OrdersPage: React.FC = () => {
                 setPage(1);
               }}
               placeholder="Search order ID or customer..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-white/50 dark:bg-black/30 border border-[#0f5a8a]/15 dark:border-white/10 text-sm text-[#0f1f30] dark:text-[#eff6fc] focus:outline-none focus:ring-2 focus:ring-[#0f5a8a]/40"
+              className="w-full pl-10 pr-4 py-2 rounded-xl bg-white/50 dark:bg-black/30 border border-[#1e654c]/15 dark:border-white/10 text-sm text-[#1a241d] dark:text-[#f4f3ec] focus:outline-none focus:ring-2 focus:ring-[#1e654c]/40"
             />
           </div>
         </section>
@@ -256,7 +256,7 @@ export const OrdersPage: React.FC = () => {
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-white/35 dark:bg-black/20 text-[11px] uppercase tracking-[0.12em] font-bold text-[#41566c] dark:text-[#b8cadc]">
+              <tr className="bg-white/35 dark:bg-black/20 text-[11px] uppercase tracking-[0.12em] font-bold text-[#4a584d] dark:text-[#b7c4ba]">
                 <th className="px-7 py-5">Order ID</th>
                 <th className="px-5 py-5">Customer</th>
                 <th className="px-5 py-5">Date &amp; Time</th>
@@ -265,7 +265,7 @@ export const OrdersPage: React.FC = () => {
                 <th className="px-7 py-5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#0f5a8a]/10 dark:divide-white/10">
+            <tbody className="divide-y divide-[#1e654c]/10 dark:divide-white/10">
               {paginatedOrders.map((order) => (
                 <tr
                   key={order.id}
@@ -274,28 +274,28 @@ export const OrdersPage: React.FC = () => {
                   }
                   className="hover:bg-white/45 dark:hover:bg-white/5 transition-colors cursor-pointer"
                 >
-                  <td className="px-7 py-5 font-mono text-xs font-semibold text-[#0f5a8a] dark:text-[#7dd3fc] tabular-nums">
+                  <td className="px-7 py-5 font-mono text-xs font-semibold text-[#1e654c] dark:text-[#6ee7b7] tabular-nums">
                     {order.id}
                   </td>
                   <td className="px-5 py-5">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-sky-200/80 dark:bg-sky-500/30 flex items-center justify-center text-xs font-bold text-[#0f4c75] dark:text-[#bae6fd] shrink-0">
+                      <div className="w-9 h-9 rounded-full bg-emerald-200/75 dark:bg-emerald-500/25 flex items-center justify-center text-xs font-bold text-[#174e3b] dark:text-[#a7f3d0] shrink-0">
                         {order.customerInitials}
                       </div>
                       <div>
-                        <p className="text-sm font-bold text-[#0f1f30] dark:text-[#eff6fc]">
+                        <p className="text-sm font-bold text-[#1a241d] dark:text-[#f4f3ec]">
                           {order.customerName}
                         </p>
-                        <p className="text-xs text-[#41566c] dark:text-[#b8cadc]">
+                        <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba]">
                           {order.summaryItem}
                         </p>
                       </div>
                     </div>
                   </td>
-                  <td className="px-5 py-5 text-sm text-[#41566c] dark:text-[#b8cadc]">
+                  <td className="px-5 py-5 text-sm text-[#4a584d] dark:text-[#b7c4ba]">
                     {order.dateDisplay}
                   </td>
-                  <td className="px-5 py-5 text-sm font-bold text-[#0f1f30] dark:text-[#eff6fc] tabular-nums">
+                  <td className="px-5 py-5 text-sm font-bold text-[#1a241d] dark:text-[#f4f3ec] tabular-nums">
                     ${order.total.toFixed(2)}
                   </td>
                   <td className="px-5 py-5">
@@ -310,7 +310,7 @@ export const OrdersPage: React.FC = () => {
                         aria-label={`Change status for ${order.id}`}
                         value={order.status}
                         onChange={(e) => handleAdvanceStatus(e, order.id)}
-                        className="text-xs font-semibold rounded-xl px-2.5 py-1.5 bg-white/55 dark:bg-black/30 border border-[#0f5a8a]/20 dark:border-white/15 text-[#0f1f30] dark:text-[#eff6fc] cursor-pointer"
+                        className="text-xs font-semibold rounded-xl px-2.5 py-1.5 bg-white/55 dark:bg-black/30 border border-[#1e654c]/20 dark:border-white/15 text-[#1a241d] dark:text-[#f4f3ec] cursor-pointer"
                       >
                         <option value="pending">Pending</option>
                         <option value="baking">Baking</option>
@@ -323,7 +323,7 @@ export const OrdersPage: React.FC = () => {
                         onClick={() =>
                           navigate(`/orders/${encodeURIComponent(order.id)}`)
                         }
-                        className="px-3 py-1.5 rounded-xl text-xs font-bold text-[#0f5a8a] dark:text-[#7dd3fc] hover:bg-[#0f5a8a]/10 transition-colors"
+                        className="px-3 py-1.5 rounded-xl text-xs font-bold text-[#1e654c] dark:text-[#6ee7b7] hover:bg-[#1e654c]/10 transition-colors"
                       >
                         Inspect
                       </button>
@@ -336,7 +336,7 @@ export const OrdersPage: React.FC = () => {
         </div>
 
         {/* Mobile Touch Cards */}
-        <div className="md:hidden divide-y divide-[#0f5a8a]/10 dark:divide-white/10">
+        <div className="md:hidden divide-y divide-[#1e654c]/10 dark:divide-white/10">
           {paginatedOrders.map((order) => (
             <div
               key={order.id}
@@ -347,23 +347,23 @@ export const OrdersPage: React.FC = () => {
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <span className="font-mono text-xs font-bold text-[#0f5a8a] dark:text-[#7dd3fc]">
+                  <span className="font-mono text-xs font-bold text-[#1e654c] dark:text-[#6ee7b7]">
                     {order.id}
                   </span>
-                  <p className="font-bold text-sm text-[#0f1f30] dark:text-[#eff6fc] mt-0.5">
+                  <p className="font-bold text-sm text-[#1a241d] dark:text-[#f4f3ec] mt-0.5">
                     {order.customerName}
                   </p>
-                  <p className="text-xs text-[#41566c] dark:text-[#b8cadc]">
+                  <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba]">
                     {order.summaryItem} · {order.dateDisplay}
                   </p>
                 </div>
-                <span className="font-bold text-sm text-[#0f1f30] dark:text-[#eff6fc] tabular-nums">
+                <span className="font-bold text-sm text-[#1a241d] dark:text-[#f4f3ec] tabular-nums">
                   ${order.total.toFixed(2)}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-2">
                 <StatusBadge status={order.status} compact />
-                <span className="text-xs font-semibold text-[#0f5a8a] dark:text-[#7dd3fc] flex items-center gap-1">
+                <span className="text-xs font-semibold text-[#1e654c] dark:text-[#6ee7b7] flex items-center gap-1">
                   Open Details <ChevronRight className="w-3.5 h-3.5" />
                 </span>
               </div>
@@ -372,14 +372,14 @@ export const OrdersPage: React.FC = () => {
         </div>
 
         {paginatedOrders.length === 0 && (
-          <div className="p-12 text-center text-sm text-[#41566c] dark:text-[#b8cadc]">
+          <div className="p-12 text-center text-sm text-[#4a584d] dark:text-[#b7c4ba]">
             No orders match the current filter.
           </div>
         )}
 
         {/* Pagination */}
-        <div className="px-6 sm:px-8 py-5 bg-white/35 dark:bg-black/20 flex items-center justify-between border-t border-[#0f5a8a]/10 dark:border-white/10">
-          <p className="text-xs text-[#41566c] dark:text-[#b8cadc] font-medium tabular-nums">
+        <div className="px-6 sm:px-8 py-5 bg-white/35 dark:bg-black/20 flex items-center justify-between border-t border-[#1e654c]/10 dark:border-white/10">
+          <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba] font-medium tabular-nums">
             Showing {paginatedOrders.length} of {filteredOrders.length} orders
           </p>
           <div className="flex items-center gap-2">
@@ -402,7 +402,7 @@ export const OrdersPage: React.FC = () => {
                   className={`w-10 h-10 rounded-xl text-xs font-bold tabular-nums transition-all ${
                     pageNum === safePage
                       ? 'liquid-glass-accent text-white'
-                      : 'liquid-glass-soft text-[#41566c] dark:text-[#b8cadc]'
+                      : 'liquid-glass-soft text-[#4a584d] dark:text-[#b7c4ba]'
                   }`}
                 >
                   {pageNum}
@@ -427,7 +427,7 @@ export const OrdersPage: React.FC = () => {
         <div className="liquid-glass-soft rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-5">
-              <h3 className="font-serif text-xl text-[#0f5a8a] dark:text-[#7dd3fc] flex items-center gap-2.5">
+              <h3 className="font-serif text-xl text-[#1e654c] dark:text-[#6ee7b7] flex items-center gap-2.5">
                 <Sparkles className="w-5 h-5" />
                 Baker&apos;s Note
               </h3>
@@ -438,7 +438,7 @@ export const OrdersPage: React.FC = () => {
                     setNoteDraft(bakersNote);
                     setEditingNote(true);
                   }}
-                  className="text-xs font-semibold text-[#0f5a8a] dark:text-[#7dd3fc] flex items-center gap-1 hover:underline"
+                  className="text-xs font-semibold text-[#1e654c] dark:text-[#6ee7b7] flex items-center gap-1 hover:underline"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                   Edit Note
@@ -460,29 +460,29 @@ export const OrdersPage: React.FC = () => {
                 rows={4}
                 value={noteDraft}
                 onChange={(e) => setNoteDraft(e.target.value)}
-                className="w-full p-4 rounded-2xl bg-white/55 dark:bg-black/35 border border-[#0f5a8a]/20 dark:border-white/15 text-sm text-[#0f1f30] dark:text-[#eff6fc] focus:outline-none focus:ring-2 focus:ring-[#0f5a8a]/40"
+                className="w-full p-4 rounded-2xl bg-white/55 dark:bg-black/35 border border-[#1e654c]/20 dark:border-white/15 text-sm text-[#1a241d] dark:text-[#f4f3ec] focus:outline-none focus:ring-2 focus:ring-[#1e654c]/40"
               />
             ) : (
-              <div className="liquid-glass rounded-2xl p-5 italic text-sm text-[#41566c] dark:text-[#b8cadc] leading-relaxed">
+              <div className="liquid-glass rounded-2xl p-5 italic text-sm text-[#4a584d] dark:text-[#b7c4ba] leading-relaxed">
                 &ldquo;{bakersNote}&rdquo;
               </div>
             )}
           </div>
-          <p className="text-xs text-[#41566c]/80 dark:text-[#b8cadc]/75 mt-4">
+          <p className="text-xs text-[#4a584d]/80 dark:text-[#b7c4ba]/75 mt-4">
             Pinned by Head Pastry Chef · Visible across morning prep stations
           </p>
         </div>
 
-        <div className="liquid-glass-ink rounded-3xl p-6 sm:p-8 text-[#eff6fc] relative overflow-hidden">
+        <div className="liquid-glass-ink rounded-3xl p-6 sm:p-8 text-[#f4f3ec] relative overflow-hidden">
           <div className="relative z-10 space-y-5">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h3 className="font-serif text-xl">Delivery Map</h3>
-                <p className="text-xs text-sky-100/75 mt-1">
+                <p className="text-xs text-emerald-100/75 mt-1">
                   Live status of active driver routes across the city.
                 </p>
               </div>
-              <span className="px-3 py-1 rounded-full bg-[#0f5a8a] text-[11px] font-bold uppercase tracking-wider whitespace-nowrap">
+              <span className="px-3 py-1 rounded-full bg-[#1e654c] text-[11px] font-bold uppercase tracking-wider whitespace-nowrap">
                 {ACTIVE_DRIVER_ROUTES.length} Drivers Active
               </span>
             </div>
@@ -493,8 +493,8 @@ export const OrdersPage: React.FC = () => {
                 alt="City delivery route map"
                 className="w-full h-full object-cover opacity-55"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#08192b]/90 via-transparent to-transparent flex flex-col justify-end p-4">
-                <div className="flex items-center gap-2 text-xs font-semibold text-sky-200">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0d1c14]/90 via-transparent to-transparent flex flex-col justify-end p-4">
+                <div className="flex items-center gap-2 text-xs font-semibold text-amber-200">
                   <MapPin className="w-4 h-4 shrink-0" />
                   <span>
                     {activeDriver.driverName} · {activeDriver.zone} (ETA{' '}
@@ -512,8 +512,8 @@ export const OrdersPage: React.FC = () => {
                   onClick={() => setSelectedDriverId(drv.id)}
                   className={`p-2.5 rounded-xl text-left text-xs transition-all border ${
                     selectedDriverId === drv.id
-                      ? 'bg-[#0f5a8a] border-sky-300/40 text-white'
-                      : 'bg-white/10 border-white/10 text-sky-100/80 hover:bg-white/15'
+                      ? 'bg-[#1e654c] border-emerald-300/40 text-white'
+                      : 'bg-white/10 border-white/10 text-emerald-100/80 hover:bg-white/15'
                   }`}
                 >
                   <p className="font-bold truncate">{drv.driverName.split(' ')[0]}</p>

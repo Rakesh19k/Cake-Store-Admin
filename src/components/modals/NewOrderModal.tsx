@@ -61,22 +61,22 @@ export const NewOrderModal: React.FC = () => {
       aria-labelledby="new-order-title"
     >
       <div
-        className="absolute inset-0 bg-[#0c1b2e]/55 dark:bg-black/70 backdrop-blur-md"
+        className="absolute inset-0 bg-[#101c15]/55 dark:bg-black/70 backdrop-blur-md"
         onClick={() => dispatch(setNewOrderModalOpen(false))}
       />
 
       <div className="relative liquid-glass w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
-        <div className="w-10 h-1.5 bg-[#0f5a8a]/25 rounded-full mx-auto mb-4 sm:hidden" />
+        <div className="w-10 h-1.5 bg-[#1e654c]/25 rounded-full mx-auto mb-4 sm:hidden" />
 
         <div className="flex items-start justify-between gap-4 mb-6">
           <div>
             <h2
               id="new-order-title"
-              className="font-serif text-2xl text-[#0f1f30] dark:text-[#eff6fc]"
+              className="font-serif text-2xl text-[#1a241d] dark:text-[#f4f3ec]"
             >
               New Custom Order
             </h2>
-            <p className="text-xs text-[#41566c] dark:text-[#b8cadc] mt-1">
+            <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba] mt-1">
               Register a bespoke cake or floral bouquet commission.
             </p>
           </div>
@@ -84,7 +84,7 @@ export const NewOrderModal: React.FC = () => {
             type="button"
             onClick={() => dispatch(setNewOrderModalOpen(false))}
             aria-label="Close modal"
-            className="p-2 rounded-xl text-[#41566c] dark:text-[#b8cadc] hover:bg-black/5 dark:hover:bg-white/10"
+            className="p-2 rounded-xl text-[#4a584d] dark:text-[#b7c4ba] hover:bg-black/5 dark:hover:bg-white/10"
           >
             <X className="w-5 h-5" />
           </button>
@@ -93,7 +93,7 @@ export const NewOrderModal: React.FC = () => {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#41566c] dark:text-[#b8cadc] mb-1.5">
+              <label className="block text-xs font-semibold text-[#4a584d] dark:text-[#b7c4ba] mb-1.5">
                 Customer Name *
               </label>
               <input
@@ -102,11 +102,11 @@ export const NewOrderModal: React.FC = () => {
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
                 placeholder="e.g. Clara Vance"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#0f5a8a]/20 dark:border-white/15 text-sm text-[#0f1f30] dark:text-[#eff6fc] focus:outline-none focus:ring-2 focus:ring-[#0f5a8a]/40"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#1e654c]/20 dark:border-white/15 text-sm text-[#1a241d] dark:text-[#f4f3ec] focus:outline-none focus:ring-2 focus:ring-[#1e654c]/40"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#41566c] dark:text-[#b8cadc] mb-1.5">
+              <label className="block text-xs font-semibold text-[#4a584d] dark:text-[#b7c4ba] mb-1.5">
                 Phone
               </label>
               <input
@@ -114,13 +114,13 @@ export const NewOrderModal: React.FC = () => {
                 value={customerPhone}
                 onChange={(e) => setCustomerPhone(e.target.value)}
                 placeholder="+1 (555) 204-8821"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#0f5a8a]/20 dark:border-white/15 text-sm text-[#0f1f30] dark:text-[#eff6fc] focus:outline-none focus:ring-2 focus:ring-[#0f5a8a]/40"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#1e654c]/20 dark:border-white/15 text-sm text-[#1a241d] dark:text-[#f4f3ec] focus:outline-none focus:ring-2 focus:ring-[#1e654c]/40"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#41566c] dark:text-[#b8cadc] mb-1.5">
+            <label className="block text-xs font-semibold text-[#4a584d] dark:text-[#b7c4ba] mb-1.5">
               Customer Email
             </label>
             <input
@@ -128,19 +128,19 @@ export const NewOrderModal: React.FC = () => {
               value={customerEmail}
               onChange={(e) => setCustomerEmail(e.target.value)}
               placeholder="clara@atelier.com"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#0f5a8a]/20 dark:border-white/15 text-sm text-[#0f1f30] dark:text-[#eff6fc] focus:outline-none focus:ring-2 focus:ring-[#0f5a8a]/40"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#1e654c]/20 dark:border-white/15 text-sm text-[#1a241d] dark:text-[#f4f3ec] focus:outline-none focus:ring-2 focus:ring-[#1e654c]/40"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold text-[#41566c] dark:text-[#b8cadc] mb-1.5">
+              <label className="block text-xs font-semibold text-[#4a584d] dark:text-[#b7c4ba] mb-1.5">
                 Select Creation
               </label>
               <select
                 value={selectedProductId}
                 onChange={(e) => setSelectedProductId(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#0f5a8a]/20 dark:border-white/15 text-sm text-[#0f1f30] dark:text-[#eff6fc] focus:outline-none focus:ring-2 focus:ring-[#0f5a8a]/40"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#1e654c]/20 dark:border-white/15 text-sm text-[#1a241d] dark:text-[#f4f3ec] focus:outline-none focus:ring-2 focus:ring-[#1e654c]/40"
               >
                 {products.map((prod) => (
                   <option key={prod.id} value={prod.id}>
@@ -150,7 +150,7 @@ export const NewOrderModal: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#41566c] dark:text-[#b8cadc] mb-1.5">
+              <label className="block text-xs font-semibold text-[#4a584d] dark:text-[#b7c4ba] mb-1.5">
                 Quantity
               </label>
               <input
@@ -159,14 +159,14 @@ export const NewOrderModal: React.FC = () => {
                 max={25}
                 value={quantity}
                 onChange={(e) => setQuantity(Math.max(1, Number(e.target.value)))}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#0f5a8a]/20 dark:border-white/15 text-sm text-[#0f1f30] dark:text-[#eff6fc] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#0f5a8a]/40"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#1e654c]/20 dark:border-white/15 text-sm text-[#1a241d] dark:text-[#f4f3ec] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#1e654c]/40"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#41566c] dark:text-[#b8cadc] mb-1.5">
+              <label className="block text-xs font-semibold text-[#4a584d] dark:text-[#b7c4ba] mb-1.5">
                 Delivery Venue
               </label>
               <input
@@ -174,24 +174,24 @@ export const NewOrderModal: React.FC = () => {
                 value={deliveryVenue}
                 onChange={(e) => setDeliveryVenue(e.target.value)}
                 placeholder="e.g. Gramercy Loft"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#0f5a8a]/20 dark:border-white/15 text-sm text-[#0f1f30] dark:text-[#eff6fc] focus:outline-none focus:ring-2 focus:ring-[#0f5a8a]/40"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#1e654c]/20 dark:border-white/15 text-sm text-[#1a241d] dark:text-[#f4f3ec] focus:outline-none focus:ring-2 focus:ring-[#1e654c]/40"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#41566c] dark:text-[#b8cadc] mb-1.5">
+              <label className="block text-xs font-semibold text-[#4a584d] dark:text-[#b7c4ba] mb-1.5">
                 Scheduled Delivery
               </label>
               <input
                 type="text"
                 value={scheduledDelivery}
                 onChange={(e) => setScheduledDelivery(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#0f5a8a]/20 dark:border-white/15 text-sm text-[#0f1f30] dark:text-[#eff6fc] focus:outline-none focus:ring-2 focus:ring-[#0f5a8a]/40"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#1e654c]/20 dark:border-white/15 text-sm text-[#1a241d] dark:text-[#f4f3ec] focus:outline-none focus:ring-2 focus:ring-[#1e654c]/40"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#41566c] dark:text-[#b8cadc] mb-1.5">
+            <label className="block text-xs font-semibold text-[#4a584d] dark:text-[#b7c4ba] mb-1.5">
               Street Address
             </label>
             <input
@@ -199,16 +199,16 @@ export const NewOrderModal: React.FC = () => {
               value={deliveryAddress}
               onChange={(e) => setDeliveryAddress(e.target.value)}
               placeholder="482 Oakwood Terrace, New York, NY"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#0f5a8a]/20 dark:border-white/15 text-sm text-[#0f1f30] dark:text-[#eff6fc] focus:outline-none focus:ring-2 focus:ring-[#0f5a8a]/40"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/55 dark:bg-black/30 border border-[#1e654c]/20 dark:border-white/15 text-sm text-[#1a241d] dark:text-[#f4f3ec] focus:outline-none focus:ring-2 focus:ring-[#1e654c]/40"
             />
           </div>
 
           {chosenProduct && (
             <div className="liquid-glass-soft rounded-xl p-4 flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#41566c] dark:text-[#b8cadc]">
+              <span className="text-xs font-semibold text-[#4a584d] dark:text-[#b7c4ba]">
                 Estimated Order Total
               </span>
-              <span className="text-xl font-serif font-bold text-[#0f5a8a] dark:text-[#7dd3fc] tabular-nums">
+              <span className="text-xl font-serif font-bold text-[#1e654c] dark:text-[#6ee7b7] tabular-nums">
                 ${(chosenProduct.price * quantity).toLocaleString('en-US', {
                   minimumFractionDigits: 2,
                 })}
@@ -220,7 +220,7 @@ export const NewOrderModal: React.FC = () => {
             <button
               type="button"
               onClick={() => dispatch(setNewOrderModalOpen(false))}
-              className="px-5 py-2.5 rounded-xl text-sm font-semibold text-[#41566c] dark:text-[#b8cadc] hover:bg-black/5 dark:hover:bg-white/10 min-h-[44px]"
+              className="px-5 py-2.5 rounded-xl text-sm font-semibold text-[#4a584d] dark:text-[#b7c4ba] hover:bg-black/5 dark:hover:bg-white/10 min-h-[44px]"
             >
               Cancel
             </button>

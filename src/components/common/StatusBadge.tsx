@@ -30,25 +30,25 @@ const STATUS_CONFIG: Record<
   baking: {
     label: 'Baking',
     classes:
-      'bg-indigo-500/15 text-indigo-800 dark:text-indigo-300 border-indigo-500/25',
+      'bg-orange-500/15 text-orange-800 dark:text-orange-300 border-orange-500/25',
     Icon: Flame,
   },
   out_for_delivery: {
     label: 'Out for Delivery',
     classes:
-      'bg-sky-500/15 text-sky-800 dark:text-sky-300 border-sky-500/25',
+      'bg-emerald-600/15 text-[#1e654c] dark:text-[#6ee7b7] border-emerald-600/25',
     Icon: Truck,
   },
   completed: {
     label: 'Completed',
     classes:
-      'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500/25',
+      'bg-green-600/15 text-green-800 dark:text-green-300 border-green-600/25',
     Icon: CheckCircle2,
   },
   rejected: {
     label: 'Rejected',
     classes:
-      'bg-slate-500/15 text-slate-700 dark:text-slate-300 border-slate-500/25',
+      'bg-stone-500/15 text-stone-700 dark:text-stone-300 border-stone-500/25',
     Icon: XCircle,
   },
 };

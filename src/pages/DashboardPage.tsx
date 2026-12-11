@@ -98,10 +98,10 @@ export const DashboardPage: React.FC = () => {
       {/* Header Section */}
       <header className="flex flex-col md:flex-row md:items-end justify-between gap-5">
         <div className="max-w-xl">
-          <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#0f1f30] dark:text-[#eff6fc] leading-tight text-balance">
+          <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#1a241d] dark:text-[#f4f3ec] leading-tight text-balance">
             Morning, {firstName}
           </h2>
-          <p className="text-sm sm:text-base text-[#41566c] dark:text-[#b8cadc] mt-2">
+          <p className="text-sm sm:text-base text-[#4a584d] dark:text-[#b7c4ba] mt-2">
             Your kitchen is bustling today. Here is the latest overview of your bakery&apos;s performance.
           </p>
         </div>
@@ -110,7 +110,7 @@ export const DashboardPage: React.FC = () => {
           <button
             type="button"
             onClick={() => dispatch(simulateIncomingOrder())}
-            className="liquid-glass px-4 py-3 rounded-xl text-sm font-semibold text-[#0f5a8a] dark:text-[#7dd3fc] flex items-center gap-2 hover:brightness-105 active:scale-[0.98] transition-all min-h-[44px] whitespace-nowrap"
+            className="liquid-glass px-4 py-3 rounded-xl text-sm font-semibold text-[#1e654c] dark:text-[#6ee7b7] flex items-center gap-2 hover:brightness-105 active:scale-[0.98] transition-all min-h-[44px] whitespace-nowrap"
           >
             <BellRing className="w-4 h-4" />
             Simulate Order
@@ -118,7 +118,7 @@ export const DashboardPage: React.FC = () => {
           <button
             type="button"
             onClick={handleExportCsv}
-            className="liquid-glass px-5 py-3 rounded-xl text-sm font-semibold text-[#0f5a8a] dark:text-[#7dd3fc] flex items-center gap-2 hover:brightness-105 active:scale-[0.98] transition-all min-h-[44px] whitespace-nowrap"
+            className="liquid-glass px-5 py-3 rounded-xl text-sm font-semibold text-[#1e654c] dark:text-[#6ee7b7] flex items-center gap-2 hover:brightness-105 active:scale-[0.98] transition-all min-h-[44px] whitespace-nowrap"
           >
             <Download className="w-4 h-4" />
             Export Report
@@ -136,16 +136,16 @@ export const DashboardPage: React.FC = () => {
 
       {/* Priority Incoming Order Banner */}
       {priorityOrder && (
-        <div className="liquid-glass rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-[#0f5a8a]/25 dark:border-[#7dd3fc]/25">
+        <div className="liquid-glass rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-[#1e654c]/25 dark:border-[#6ee7b7]/25">
           <div className="flex items-center gap-4">
-            <div className="w-11 h-11 rounded-2xl bg-sky-200/75 dark:bg-sky-500/25 flex items-center justify-center shrink-0 text-[#0f5a8a] dark:text-[#7dd3fc]">
+            <div className="w-11 h-11 rounded-2xl bg-emerald-200/70 dark:bg-emerald-500/25 flex items-center justify-center shrink-0 text-[#1e654c] dark:text-[#6ee7b7]">
               <BellRing className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-sm font-bold text-[#0f1f30] dark:text-[#eff6fc]">
+              <p className="text-sm font-bold text-[#1a241d] dark:text-[#f4f3ec]">
                 Priority Order Awaiting Approval · {priorityOrder.id}
               </p>
-              <p className="text-xs text-[#41566c] dark:text-[#b8cadc] mt-0.5 tabular-nums">
+              <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba] mt-0.5 tabular-nums">
                 {priorityOrder.customerName} · {priorityOrder.summaryItem} · $
                 {priorityOrder.total.toLocaleString('en-US', {
                   minimumFractionDigits: 2,
@@ -168,13 +168,13 @@ export const DashboardPage: React.FC = () => {
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <div className="liquid-glass rounded-2xl p-5 sm:p-6 flex flex-col justify-between min-h-[140px]">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] uppercase tracking-wider font-bold text-[#41566c] dark:text-[#b8cadc]">
+            <span className="text-[11px] uppercase tracking-wider font-bold text-[#4a584d] dark:text-[#b7c4ba]">
               Total Orders
             </span>
-            <ShoppingBasket className="w-5 h-5 text-[#0f5a8a] dark:text-[#7dd3fc]" />
+            <ShoppingBasket className="w-5 h-5 text-[#1e654c] dark:text-[#6ee7b7]" />
           </div>
           <div>
-            <p className="text-3xl sm:text-4xl font-serif font-bold text-[#0f1f30] dark:text-[#eff6fc] tabular-nums">
+            <p className="text-3xl sm:text-4xl font-serif font-bold text-[#1a241d] dark:text-[#f4f3ec] tabular-nums">
               {133 + orders.length}
             </p>
             <p className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold mt-1 flex items-center gap-1">
@@ -186,31 +186,31 @@ export const DashboardPage: React.FC = () => {
 
         <div className="liquid-glass-accent text-white rounded-2xl p-5 sm:p-6 flex flex-col justify-between min-h-[140px]">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] uppercase tracking-wider font-bold text-sky-100">
+            <span className="text-[11px] uppercase tracking-wider font-bold text-emerald-100">
               Revenue
             </span>
-            <span className="text-xs font-semibold text-sky-100">USD</span>
+            <span className="text-xs font-semibold text-emerald-100">USD</span>
           </div>
           <div>
             <p className="text-3xl sm:text-4xl font-serif font-bold tabular-nums">
               ${(1200 + totalRevenue).toLocaleString()}
             </p>
-            <p className="text-xs text-sky-100/90 mt-1">Updated live</p>
+            <p className="text-xs text-emerald-100/90 mt-1">Updated live</p>
           </div>
         </div>
 
         <div className="liquid-glass rounded-2xl p-5 sm:p-6 flex flex-col justify-between min-h-[140px]">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] uppercase tracking-wider font-bold text-[#41566c] dark:text-[#b8cadc]">
+            <span className="text-[11px] uppercase tracking-wider font-bold text-[#4a584d] dark:text-[#b7c4ba]">
               Customer Love
             </span>
-            <Star className="w-5 h-5 text-[#0f5a8a] dark:text-[#7dd3fc] fill-current" />
+            <Star className="w-5 h-5 text-[#c88a2e] dark:text-amber-300 fill-current" />
           </div>
           <div>
-            <p className="text-3xl sm:text-4xl font-serif font-bold text-[#0f1f30] dark:text-[#eff6fc] tabular-nums">
+            <p className="text-3xl sm:text-4xl font-serif font-bold text-[#1a241d] dark:text-[#f4f3ec] tabular-nums">
               4.9
             </p>
-            <p className="text-xs text-[#41566c] dark:text-[#b8cadc] mt-1">
+            <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba] mt-1">
               328 verified reviews
             </p>
           </div>
@@ -218,16 +218,16 @@ export const DashboardPage: React.FC = () => {
 
         <div className="liquid-glass-soft rounded-2xl p-5 sm:p-6 flex flex-col justify-between min-h-[140px]">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] uppercase tracking-wider font-bold text-[#41566c] dark:text-[#b8cadc]">
+            <span className="text-[11px] uppercase tracking-wider font-bold text-[#4a584d] dark:text-[#b7c4ba]">
               In Oven
             </span>
-            <Clock className="w-5 h-5 text-[#0f5a8a] dark:text-[#7dd3fc]" />
+            <Clock className="w-5 h-5 text-[#1e654c] dark:text-[#6ee7b7]" />
           </div>
           <div>
-            <p className="text-3xl sm:text-4xl font-serif font-bold text-[#0f1f30] dark:text-[#eff6fc] tabular-nums">
+            <p className="text-3xl sm:text-4xl font-serif font-bold text-[#1a241d] dark:text-[#f4f3ec] tabular-nums">
               {inOvenCount}
             </p>
-            <p className="text-xs text-[#41566c] dark:text-[#b8cadc] mt-1">
+            <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba] mt-1">
               Active prep items
             </p>
           </div>
@@ -239,13 +239,13 @@ export const DashboardPage: React.FC = () => {
         <div className="lg:col-span-4 liquid-glass rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-6">
-              <h3 className="font-serif text-xl sm:text-2xl text-[#0f1f30] dark:text-[#eff6fc]">
+              <h3 className="font-serif text-xl sm:text-2xl text-[#1a241d] dark:text-[#f4f3ec]">
                 Popular Treats
               </h3>
               <button
                 type="button"
                 onClick={() => navigate('/inventory')}
-                className="text-xs font-semibold text-[#0f5a8a] dark:text-[#7dd3fc] hover:underline"
+                className="text-xs font-semibold text-[#1e654c] dark:text-[#6ee7b7] hover:underline"
               >
                 Full Menu
               </button>
@@ -267,14 +267,14 @@ export const DashboardPage: React.FC = () => {
                     />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h4 className="font-bold text-sm text-[#0f1f30] dark:text-[#eff6fc] truncate">
+                    <h4 className="font-bold text-sm text-[#1a241d] dark:text-[#f4f3ec] truncate">
                       {item.name}
                     </h4>
-                    <p className="text-xs text-[#41566c] dark:text-[#b8cadc] mt-0.5 tabular-nums">
+                    <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba] mt-0.5 tabular-nums">
                       {item.soldThisWeek} sold this week
                     </p>
                   </div>
-                  <span className="font-bold text-sm text-[#0f5a8a] dark:text-[#7dd3fc] tabular-nums shrink-0">
+                  <span className="font-bold text-sm text-[#1e654c] dark:text-[#6ee7b7] tabular-nums shrink-0">
                     ${item.price}
                   </span>
                 </button>
@@ -282,9 +282,9 @@ export const DashboardPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-6 pt-5 border-t border-[#0f5a8a]/10 dark:border-white/10 flex items-center justify-between text-xs text-[#41566c] dark:text-[#b8cadc]">
+          <div className="mt-6 pt-5 border-t border-[#1e654c]/10 dark:border-white/10 flex items-center justify-between text-xs text-[#4a584d] dark:text-[#b7c4ba]">
             <span>Weekly best sellers</span>
-            <span className="font-semibold text-[#0f5a8a] dark:text-[#7dd3fc] tabular-nums">
+            <span className="font-semibold text-[#1e654c] dark:text-[#6ee7b7] tabular-nums">
               {popularTreats.reduce((s, p) => s + p.soldThisWeek, 0)} units
             </span>
           </div>
@@ -297,23 +297,23 @@ export const DashboardPage: React.FC = () => {
 
       {/* Recent Orders */}
       <section className="liquid-glass rounded-3xl overflow-hidden">
-        <div className="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#0f5a8a]/10 dark:border-white/10">
+        <div className="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#1e654c]/10 dark:border-white/10">
           <div>
-            <h3 className="font-serif text-xl sm:text-2xl text-[#0f1f30] dark:text-[#eff6fc]">
+            <h3 className="font-serif text-xl sm:text-2xl text-[#1a241d] dark:text-[#f4f3ec]">
               Recent Orders
             </h3>
-            <p className="text-xs text-[#41566c] dark:text-[#b8cadc] mt-0.5">
+            <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba] mt-0.5">
               Tap any order to inspect timeline and update kitchen status
             </p>
           </div>
           <div className="relative w-full sm:w-64">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#41566c] dark:text-[#b8cadc]" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#4a584d] dark:text-[#b7c4ba]" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Find an order..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white/50 dark:bg-black/30 border border-[#0f5a8a]/15 dark:border-white/10 text-sm text-[#0f1f30] dark:text-[#eff6fc] placeholder:text-[#41566c]/60 dark:placeholder:text-[#b8cadc]/50 focus:outline-none focus:ring-2 focus:ring-[#0f5a8a]/40"
+              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white/50 dark:bg-black/30 border border-[#1e654c]/15 dark:border-white/10 text-sm text-[#1a241d] dark:text-[#f4f3ec] placeholder:text-[#4a584d]/60 dark:placeholder:text-[#b7c4ba]/50 focus:outline-none focus:ring-2 focus:ring-[#1e654c]/40"
             />
           </div>
         </div>
@@ -322,7 +322,7 @@ export const DashboardPage: React.FC = () => {
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-white/35 dark:bg-black/20 text-[11px] uppercase tracking-widest font-bold text-[#41566c] dark:text-[#b8cadc]">
+              <tr className="bg-white/35 dark:bg-black/20 text-[11px] uppercase tracking-widest font-bold text-[#4a584d] dark:text-[#b7c4ba]">
                 <th className="px-7 py-4">Order ID</th>
                 <th className="px-6 py-4">Customer</th>
                 <th className="px-6 py-4">Product</th>
@@ -331,7 +331,7 @@ export const DashboardPage: React.FC = () => {
                 <th className="px-7 py-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#0f5a8a]/10 dark:divide-white/10">
+            <tbody className="divide-y divide-[#1e654c]/10 dark:divide-white/10">
               {filteredOrders.map((order) => (
                 <tr
                   key={order.id}
@@ -340,26 +340,26 @@ export const DashboardPage: React.FC = () => {
                   }
                   className="hover:bg-white/45 dark:hover:bg-white/5 transition-colors cursor-pointer"
                 >
-                  <td className="px-7 py-4 font-mono text-xs font-semibold text-[#0f5a8a] dark:text-[#7dd3fc] tabular-nums">
+                  <td className="px-7 py-4 font-mono text-xs font-semibold text-[#1e654c] dark:text-[#6ee7b7] tabular-nums">
                     {order.id}
                   </td>
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-sky-200/80 dark:bg-sky-500/30 flex items-center justify-center text-xs font-bold text-[#0f4c75] dark:text-[#bae6fd] shrink-0">
+                      <div className="w-8 h-8 rounded-full bg-emerald-200/75 dark:bg-emerald-500/25 flex items-center justify-center text-xs font-bold text-[#174e3b] dark:text-[#a7f3d0] shrink-0">
                         {order.customerInitials}
                       </div>
-                      <span className="font-semibold text-sm text-[#0f1f30] dark:text-[#eff6fc]">
+                      <span className="font-semibold text-sm text-[#1a241d] dark:text-[#f4f3ec]">
                         {order.customerName}
                       </span>
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-sm text-[#41566c] dark:text-[#b8cadc]">
+                  <td className="px-6 py-4 text-sm text-[#4a584d] dark:text-[#b7c4ba]">
                     {order.summaryItem}
                   </td>
                   <td className="px-6 py-4">
                     <StatusBadge status={order.status} compact />
                   </td>
-                  <td className="px-6 py-4 text-right font-bold text-sm text-[#0f1f30] dark:text-[#eff6fc] tabular-nums">
+                  <td className="px-6 py-4 text-right font-bold text-sm text-[#1a241d] dark:text-[#f4f3ec] tabular-nums">
                     ${order.total.toFixed(2)}
                   </td>
                   <td className="px-7 py-4 text-right">
@@ -370,7 +370,7 @@ export const DashboardPage: React.FC = () => {
                         navigate(`/orders/${encodeURIComponent(order.id)}`);
                       }}
                       aria-label={`View details for ${order.id}`}
-                      className="p-2 rounded-xl text-[#41566c] dark:text-[#b8cadc] hover:bg-black/5 dark:hover:bg-white/10"
+                      className="p-2 rounded-xl text-[#4a584d] dark:text-[#b7c4ba] hover:bg-black/5 dark:hover:bg-white/10"
                     >
                       <MoreVertical className="w-4 h-4" />
                     </button>
@@ -382,7 +382,7 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         {/* Mobile Cards */}
-        <div className="md:hidden divide-y divide-[#0f5a8a]/10 dark:divide-white/10">
+        <div className="md:hidden divide-y divide-[#1e654c]/10 dark:divide-white/10">
           {filteredOrders.map((order) => (
             <button
               key={order.id}
@@ -394,40 +394,40 @@ export const DashboardPage: React.FC = () => {
             >
               <div className="min-w-0 space-y-1">
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="font-mono font-bold text-[#0f5a8a] dark:text-[#7dd3fc]">
+                  <span className="font-mono font-bold text-[#1e654c] dark:text-[#6ee7b7]">
                     {order.id}
                   </span>
-                  <span className="text-[#41566c] dark:text-[#b8cadc]">·</span>
-                  <span className="font-semibold text-[#0f1f30] dark:text-[#eff6fc] truncate">
+                  <span className="text-[#4a584d] dark:text-[#b7c4ba]">·</span>
+                  <span className="font-semibold text-[#1a241d] dark:text-[#f4f3ec] truncate">
                     {order.customerName}
                   </span>
                 </div>
-                <p className="text-xs text-[#41566c] dark:text-[#b8cadc] truncate">
+                <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba] truncate">
                   {order.summaryItem}
                 </p>
                 <StatusBadge status={order.status} compact />
               </div>
               <div className="text-right shrink-0">
-                <p className="font-bold text-sm text-[#0f1f30] dark:text-[#eff6fc] tabular-nums">
+                <p className="font-bold text-sm text-[#1a241d] dark:text-[#f4f3ec] tabular-nums">
                   ${order.total.toFixed(2)}
                 </p>
-                <ChevronRight className="w-4 h-4 ml-auto mt-1 text-[#41566c] dark:text-[#b8cadc]" />
+                <ChevronRight className="w-4 h-4 ml-auto mt-1 text-[#4a584d] dark:text-[#b7c4ba]" />
               </div>
             </button>
           ))}
         </div>
 
         {filteredOrders.length === 0 && (
-          <div className="p-10 text-center text-sm text-[#41566c] dark:text-[#b8cadc]">
+          <div className="p-10 text-center text-sm text-[#4a584d] dark:text-[#b7c4ba]">
             No matching orders found for &ldquo;{searchTerm}&rdquo;.
           </div>
         )}
 
-        <div className="p-5 bg-white/35 dark:bg-black/20 flex justify-center border-t border-[#0f5a8a]/10 dark:border-white/10">
+        <div className="p-5 bg-white/35 dark:bg-black/20 flex justify-center border-t border-[#1e654c]/10 dark:border-white/10">
           <button
             type="button"
             onClick={() => navigate('/orders')}
-            className="text-sm font-bold text-[#0f5a8a] dark:text-[#7dd3fc] hover:underline"
+            className="text-sm font-bold text-[#1e654c] dark:text-[#6ee7b7] hover:underline"
           >
             View All {orders.length} Active Orders
           </button>

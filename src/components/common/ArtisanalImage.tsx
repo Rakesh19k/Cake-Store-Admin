@@ -19,7 +19,7 @@ export const ArtisanalImage: React.FC<ArtisanalImageProps> = ({
   if (hasError || !src) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-sky-200/50 via-[#eef6fc] to-teal-100/60 dark:from-sky-900/50 dark:via-[#0b1829] dark:to-teal-900/40 text-[#0f5a8a] dark:text-[#7dd3fc] ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-emerald-200/50 via-[#f4f1e8] to-amber-100/60 dark:from-emerald-900/50 dark:via-[#0f1913] dark:to-amber-900/40 text-[#1e654c] dark:text-[#6ee7b7] ${className}`}
         role="img"
         aria-label={alt}
       >

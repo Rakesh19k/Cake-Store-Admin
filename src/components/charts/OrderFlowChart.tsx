@@ -24,26 +24,26 @@ export const OrderFlowChart: React.FC = () => {
   const data = ORDER_FLOW_DATA[range];
   const isDark = themeMode === 'dark';
 
-  const primaryColor = isDark ? '#5cc2f2' : '#0f5a8a';
-  const secondaryColor = isDark ? 'rgba(92, 194, 242, 0.30)' : 'rgba(15, 90, 138, 0.24)';
-  const gridColor = isDark ? 'rgba(255, 255, 255, 0.07)' : 'rgba(15, 90, 138, 0.08)';
-  const axisColor = isDark ? '#b8cadc' : '#41566c';
+  const primaryColor = isDark ? '#6ee7b7' : '#1e654c';
+  const secondaryColor = isDark ? 'rgba(234, 179, 84, 0.55)' : 'rgba(200, 138, 46, 0.42)';
+  const gridColor = isDark ? 'rgba(255, 255, 255, 0.07)' : 'rgba(30, 101, 76, 0.08)';
+  const axisColor = isDark ? '#b7c4ba' : '#4a584d';
 
   return (
     <div className="liquid-glass rounded-2xl p-6 sm:p-8 flex flex-col h-full">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
-          <h3 className="font-serif text-xl sm:text-2xl text-[#0f1f30] dark:text-[#eff6fc]">
+          <h3 className="font-serif text-xl sm:text-2xl text-[#1a241d] dark:text-[#f4f3ec]">
             Order Flow
           </h3>
-          <p className="text-sm text-[#41566c] dark:text-[#b8cadc]">
+          <p className="text-sm text-[#4a584d] dark:text-[#b7c4ba]">
             Capacity vs. Demand across kitchen decks
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <div
-            className="inline-flex p-1 rounded-xl bg-white/45 dark:bg-black/25 border border-[#0f5a8a]/15 dark:border-white/10"
+            className="inline-flex p-1 rounded-xl bg-white/45 dark:bg-black/25 border border-[#1e654c]/15 dark:border-white/10"
             role="group"
             aria-label="Chart view toggle"
           >
@@ -52,8 +52,8 @@ export const OrderFlowChart: React.FC = () => {
               onClick={() => setChartType('bar')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                 chartType === 'bar'
-                  ? 'bg-[#0f5a8a] text-white shadow-sm'
-                  : 'text-[#41566c] dark:text-[#b8cadc] hover:text-[#0f1f30] dark:hover:text-white'
+                  ? 'bg-[#1e654c] text-white shadow-sm'
+                  : 'text-[#4a584d] dark:text-[#b7c4ba] hover:text-[#1a241d] dark:hover:text-white'
               }`}
             >
               Volume
@@ -63,8 +63,8 @@ export const OrderFlowChart: React.FC = () => {
               onClick={() => setChartType('area')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                 chartType === 'area'
-                  ? 'bg-[#0f5a8a] text-white shadow-sm'
-                  : 'text-[#41566c] dark:text-[#b8cadc] hover:text-[#0f1f30] dark:hover:text-white'
+                  ? 'bg-[#1e654c] text-white shadow-sm'
+                  : 'text-[#4a584d] dark:text-[#b7c4ba] hover:text-[#1a241d] dark:hover:text-white'
               }`}
             >
               Revenue
@@ -75,7 +75,7 @@ export const OrderFlowChart: React.FC = () => {
             aria-label="Select date range"
             value={range}
             onChange={(e) => setRange(e.target.value as RangeKey)}
-            className="px-3 py-2 rounded-xl text-xs font-semibold bg-white/50 dark:bg-black/30 text-[#0f1f30] dark:text-[#eff6fc] border border-[#0f5a8a]/15 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-[#0f5a8a]/40 cursor-pointer"
+            className="px-3 py-2 rounded-xl text-xs font-semibold bg-white/50 dark:bg-black/30 text-[#1a241d] dark:text-[#f4f3ec] border border-[#1e654c]/15 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-[#1e654c]/40 cursor-pointer"
           >
             <option value="7d">Last 7 Days</option>
             <option value="30d">Last 30 Days</option>
@@ -104,15 +104,15 @@ export const OrderFlowChart: React.FC = () => {
                 tick={{ fill: axisColor, fontSize: 11 }}
               />
               <Tooltip
-                cursor={{ fill: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(15,90,138,0.06)' }}
+                cursor={{ fill: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(30,101,76,0.06)' }}
                 contentStyle={{
-                  backgroundColor: isDark ? 'rgba(12, 24, 42, 0.92)' : 'rgba(255, 255, 255, 0.92)',
+                  backgroundColor: isDark ? 'rgba(14, 25, 19, 0.94)' : 'rgba(255, 254, 249, 0.94)',
                   backdropFilter: 'blur(16px)',
                   borderRadius: '14px',
-                  border: isDark ? '1px solid rgba(125,211,252,0.22)' : '1px solid rgba(15,90,138,0.18)',
-                  color: isDark ? '#eff6fc' : '#0f1f30',
+                  border: isDark ? '1px solid rgba(110,231,183,0.22)' : '1px solid rgba(30,101,76,0.18)',
+                  color: isDark ? '#f4f3ec' : '#1a241d',
                   fontSize: '12px',
-                  boxShadow: '0 12px 32px rgba(15,31,48,0.14)',
+                  boxShadow: '0 12px 32px rgba(26,36,29,0.14)',
                 }}
               />
               <Bar
@@ -157,11 +157,11 @@ export const OrderFlowChart: React.FC = () => {
               <Tooltip
                 formatter={(value, name) => [`$${Number(value ?? 0).toLocaleString()}`, String(name ?? '')]}
                 contentStyle={{
-                  backgroundColor: isDark ? 'rgba(12, 24, 42, 0.92)' : 'rgba(255, 255, 255, 0.92)',
+                  backgroundColor: isDark ? 'rgba(14, 25, 19, 0.94)' : 'rgba(255, 254, 249, 0.94)',
                   backdropFilter: 'blur(16px)',
                   borderRadius: '14px',
-                  border: isDark ? '1px solid rgba(125,211,252,0.22)' : '1px solid rgba(15,90,138,0.18)',
-                  color: isDark ? '#eff6fc' : '#0f1f30',
+                  border: isDark ? '1px solid rgba(110,231,183,0.22)' : '1px solid rgba(30,101,76,0.18)',
+                  color: isDark ? '#f4f3ec' : '#1a241d',
                   fontSize: '12px',
                 }}
               />
@@ -188,7 +188,7 @@ export const OrderFlowChart: React.FC = () => {
         </ResponsiveContainer>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-6 text-xs text-[#41566c] dark:text-[#b8cadc]">
+      <div className="mt-5 flex flex-wrap items-center gap-6 text-xs text-[#4a584d] dark:text-[#b7c4ba]">
         <div className="flex items-center gap-2">
           <span
             className="w-3 h-3 rounded-full"

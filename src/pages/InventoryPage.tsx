@@ -81,10 +81,10 @@ export const InventoryPage: React.FC = () => {
       {/* Header */}
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#0f1f30] dark:text-[#eff6fc] tracking-tight">
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#1a241d] dark:text-[#f4f3ec] tracking-tight">
             Product Inventory
           </h2>
-          <p className="text-sm text-[#41566c] dark:text-[#b8cadc] mt-1">
+          <p className="text-sm text-[#4a584d] dark:text-[#b7c4ba] mt-1">
             Manage your curated collection of artisanal cakes and bouquets.
           </p>
         </div>
@@ -102,19 +102,19 @@ export const InventoryPage: React.FC = () => {
       {/* Stats Overview Grid */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <div className="liquid-glass rounded-2xl p-5 sm:p-6">
-          <p className="text-[11px] uppercase tracking-widest font-bold text-[#41566c] dark:text-[#b8cadc]">
+          <p className="text-[11px] uppercase tracking-widest font-bold text-[#4a584d] dark:text-[#b7c4ba]">
             Total SKUs
           </p>
-          <h3 className="text-3xl sm:text-4xl font-serif text-[#0f5a8a] dark:text-[#7dd3fc] mt-2 tabular-nums">
+          <h3 className="text-3xl sm:text-4xl font-serif text-[#1e654c] dark:text-[#6ee7b7] mt-2 tabular-nums">
             {products.length}
           </h3>
-          <p className="text-xs text-[#41566c] dark:text-[#b8cadc] mt-2">
+          <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba] mt-2">
             {cakesCount} Cakes · {bouquetsCount} Bouquets
           </p>
         </div>
 
         <div className="liquid-glass rounded-2xl p-5 sm:p-6">
-          <p className="text-[11px] uppercase tracking-widest font-bold text-[#41566c] dark:text-[#b8cadc]">
+          <p className="text-[11px] uppercase tracking-widest font-bold text-[#4a584d] dark:text-[#b7c4ba]">
             Low Stock
           </p>
           <h3 className="text-3xl sm:text-4xl font-serif text-amber-600 dark:text-amber-400 mt-2 tabular-nums">
@@ -126,25 +126,25 @@ export const InventoryPage: React.FC = () => {
         </div>
 
         <div className="liquid-glass rounded-2xl p-5 sm:p-6">
-          <p className="text-[11px] uppercase tracking-widest font-bold text-[#41566c] dark:text-[#b8cadc]">
+          <p className="text-[11px] uppercase tracking-widest font-bold text-[#4a584d] dark:text-[#b7c4ba]">
             Total Value
           </p>
-          <h3 className="text-3xl sm:text-4xl font-serif text-[#0f1f30] dark:text-[#eff6fc] mt-2 tabular-nums">
+          <h3 className="text-3xl sm:text-4xl font-serif text-[#1a241d] dark:text-[#f4f3ec] mt-2 tabular-nums">
             ${totalValuation.toLocaleString()}
           </h3>
-          <p className="text-xs text-[#41566c] dark:text-[#b8cadc] mt-2">
+          <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba] mt-2">
             +12% from last month
           </p>
         </div>
 
         <div className="liquid-glass-soft rounded-2xl p-5 sm:p-6">
-          <p className="text-[11px] uppercase tracking-widest font-bold text-[#41566c] dark:text-[#b8cadc]">
+          <p className="text-[11px] uppercase tracking-widest font-bold text-[#4a584d] dark:text-[#b7c4ba]">
             Active Orders
           </p>
-          <h3 className="text-3xl sm:text-4xl font-serif text-[#0f5a8a] dark:text-[#7dd3fc] mt-2 tabular-nums">
+          <h3 className="text-3xl sm:text-4xl font-serif text-[#1e654c] dark:text-[#6ee7b7] mt-2 tabular-nums">
             {activeOrdersCount}
           </h3>
-          <p className="text-xs text-[#41566c] dark:text-[#b8cadc] mt-2">
+          <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba] mt-2">
             Fulfillment in progress
           </p>
         </div>
@@ -152,7 +152,7 @@ export const InventoryPage: React.FC = () => {
 
       {/* Inventory Table Card */}
       <section className="liquid-glass rounded-3xl overflow-hidden">
-        <div className="px-5 sm:px-8 py-5 border-b border-[#0f5a8a]/10 dark:border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="px-5 sm:px-8 py-5 border-b border-[#1e654c]/10 dark:border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2">
             {(['All', 'Cakes', 'Bouquets'] as (ProductCategory | 'All')[]).map(
               (cat) => {
@@ -173,7 +173,7 @@ export const InventoryPage: React.FC = () => {
                     className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 min-h-[38px] ${
                       categoryFilter === cat
                         ? 'liquid-glass-accent text-white'
-                        : 'bg-white/45 dark:bg-white/5 text-[#41566c] dark:text-[#b8cadc] hover:bg-white/70 dark:hover:bg-white/10'
+                        : 'bg-white/45 dark:bg-white/5 text-[#4a584d] dark:text-[#b7c4ba] hover:bg-white/70 dark:hover:bg-white/10'
                     }`}
                   >
                     {cat === 'All' ? `All Items (${count})` : `${cat} (${count})`}
@@ -184,7 +184,7 @@ export const InventoryPage: React.FC = () => {
           </div>
 
           <div className="relative w-full md:w-64">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#41566c] dark:text-[#b8cadc]" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#4a584d] dark:text-[#b7c4ba]" />
             <input
               type="text"
               value={searchQuery}
@@ -193,7 +193,7 @@ export const InventoryPage: React.FC = () => {
                 setPage(1);
               }}
               placeholder="Search inventory..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-white/50 dark:bg-black/30 border border-[#0f5a8a]/15 dark:border-white/10 text-sm text-[#0f1f30] dark:text-[#eff6fc] focus:outline-none focus:ring-2 focus:ring-[#0f5a8a]/40"
+              className="w-full pl-10 pr-4 py-2 rounded-xl bg-white/50 dark:bg-black/30 border border-[#1e654c]/15 dark:border-white/10 text-sm text-[#1a241d] dark:text-[#f4f3ec] focus:outline-none focus:ring-2 focus:ring-[#1e654c]/40"
             />
           </div>
         </div>
@@ -202,7 +202,7 @@ export const InventoryPage: React.FC = () => {
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-white/35 dark:bg-black/20 text-[11px] uppercase tracking-widest font-bold text-[#41566c] dark:text-[#b8cadc]">
+              <tr className="bg-white/35 dark:bg-black/20 text-[11px] uppercase tracking-widest font-bold text-[#4a584d] dark:text-[#b7c4ba]">
                 <th className="px-8 py-4">Product</th>
                 <th className="px-4 py-4">SKU</th>
                 <th className="px-4 py-4">Category</th>
@@ -211,7 +211,7 @@ export const InventoryPage: React.FC = () => {
                 <th className="px-8 py-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#0f5a8a]/10 dark:divide-white/10">
+            <tbody className="divide-y divide-[#1e654c]/10 dark:divide-white/10">
               {paginatedProducts.map((product) => {
                 const isLow = product.stock <= 3;
                 const fillPct = Math.min(
@@ -233,22 +233,22 @@ export const InventoryPage: React.FC = () => {
                           />
                         </div>
                         <div>
-                          <p className="font-bold text-sm text-[#0f1f30] dark:text-[#eff6fc]">
+                          <p className="font-bold text-sm text-[#1a241d] dark:text-[#f4f3ec]">
                             {product.name}
                           </p>
-                          <p className="text-xs text-[#41566c] dark:text-[#b8cadc]">
+                          <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba]">
                             {product.subtitle}
                           </p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-4 font-mono text-xs text-[#41566c] dark:text-[#b8cadc]">
+                    <td className="px-4 py-4 font-mono text-xs text-[#4a584d] dark:text-[#b7c4ba]">
                       {product.sku}
                     </td>
-                    <td className="px-4 py-4 text-xs font-semibold text-[#41566c] dark:text-[#b8cadc]">
+                    <td className="px-4 py-4 text-xs font-semibold text-[#4a584d] dark:text-[#b7c4ba]">
                       {product.category}
                     </td>
-                    <td className="px-4 py-4 text-sm font-bold text-[#0f1f30] dark:text-[#eff6fc] tabular-nums">
+                    <td className="px-4 py-4 text-sm font-bold text-[#1a241d] dark:text-[#f4f3ec] tabular-nums">
                       ${product.price.toFixed(2)}
                     </td>
                     <td className="px-4 py-4">
@@ -265,12 +265,12 @@ export const InventoryPage: React.FC = () => {
                         >
                           <Minus className="w-3 h-3" />
                         </button>
-                        <div className="w-14 h-1.5 bg-sky-100 dark:bg-white/10 rounded-full overflow-hidden">
+                        <div className="w-14 h-1.5 bg-emerald-100 dark:bg-white/10 rounded-full overflow-hidden">
                           <div
                             className={`h-full rounded-full ${
                               isLow
                                 ? 'bg-amber-500'
-                                : 'bg-[#0f5a8a] dark:bg-[#7dd3fc]'
+                                : 'bg-[#1e654c] dark:bg-[#6ee7b7]'
                             }`}
                             style={{ width: `${fillPct}%` }}
                           />
@@ -279,7 +279,7 @@ export const InventoryPage: React.FC = () => {
                           className={`text-xs font-bold tabular-nums w-6 ${
                             isLow
                               ? 'text-amber-600 dark:text-amber-400'
-                              : 'text-[#0f1f30] dark:text-[#eff6fc]'
+                              : 'text-[#1a241d] dark:text-[#f4f3ec]'
                           }`}
                         >
                           {product.stock}
@@ -302,7 +302,7 @@ export const InventoryPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => openEditModal(product)}
-                        className="px-4 py-2 rounded-xl text-xs font-bold text-[#0f5a8a] dark:text-[#7dd3fc] hover:bg-[#0f5a8a]/10 transition-colors"
+                        className="px-4 py-2 rounded-xl text-xs font-bold text-[#1e654c] dark:text-[#6ee7b7] hover:bg-[#1e654c]/10 transition-colors"
                       >
                         Edit
                       </button>
@@ -315,7 +315,7 @@ export const InventoryPage: React.FC = () => {
         </div>
 
         {/* Mobile Inventory Cards */}
-        <div className="md:hidden divide-y divide-[#0f5a8a]/10 dark:divide-white/10">
+        <div className="md:hidden divide-y divide-[#1e654c]/10 dark:divide-white/10">
           {paginatedProducts.map((product) => {
             const isLow = product.stock <= 3;
             return (
@@ -328,22 +328,22 @@ export const InventoryPage: React.FC = () => {
                   />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="font-bold text-sm text-[#0f1f30] dark:text-[#eff6fc] truncate">
+                  <p className="font-bold text-sm text-[#1a241d] dark:text-[#f4f3ec] truncate">
                     {product.name}
                   </p>
-                  <p className="text-xs text-[#41566c] dark:text-[#b8cadc]">
+                  <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba]">
                     {product.sku} · {product.category}
                   </p>
                   <div className="flex items-center gap-2 mt-1.5">
                     <span className="text-xs font-bold tabular-nums">
                       ${product.price.toFixed(2)}
                     </span>
-                    <span className="text-[#41566c]">·</span>
+                    <span className="text-[#4a584d]">·</span>
                     <span
                       className={`text-xs font-bold tabular-nums ${
                         isLow
                           ? 'text-amber-600 dark:text-amber-400'
-                          : 'text-[#0f5a8a] dark:text-[#7dd3fc]'
+                          : 'text-[#1e654c] dark:text-[#6ee7b7]'
                       }`}
                     >
                       {product.stock} in stock
@@ -353,7 +353,7 @@ export const InventoryPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => openEditModal(product)}
-                  className="px-3.5 py-2 rounded-xl liquid-glass-soft text-xs font-bold text-[#0f5a8a] dark:text-[#7dd3fc] min-h-[40px]"
+                  className="px-3.5 py-2 rounded-xl liquid-glass-soft text-xs font-bold text-[#1e654c] dark:text-[#6ee7b7] min-h-[40px]"
                 >
                   Edit
                 </button>
@@ -363,14 +363,14 @@ export const InventoryPage: React.FC = () => {
         </div>
 
         {paginatedProducts.length === 0 && (
-          <div className="p-12 text-center text-sm text-[#41566c] dark:text-[#b8cadc]">
+          <div className="p-12 text-center text-sm text-[#4a584d] dark:text-[#b7c4ba]">
             No products found matching your search.
           </div>
         )}
 
         {/* Pagination */}
-        <div className="px-6 sm:px-8 py-5 bg-white/35 dark:bg-black/20 border-t border-[#0f5a8a]/10 dark:border-white/10 flex items-center justify-between">
-          <p className="text-xs text-[#41566c] dark:text-[#b8cadc] tabular-nums">
+        <div className="px-6 sm:px-8 py-5 bg-white/35 dark:bg-black/20 border-t border-[#1e654c]/10 dark:border-white/10 flex items-center justify-between">
+          <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba] tabular-nums">
             Showing {paginatedProducts.length} of {filteredProducts.length} items
           </p>
           <div className="flex items-center gap-2">

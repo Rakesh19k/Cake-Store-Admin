@@ -41,17 +41,17 @@ export const ReportsPage: React.FC = () => {
     <div className="space-y-8">
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#0f1f30] dark:text-[#eff6fc]">
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#1a241d] dark:text-[#f4f3ec]">
             Analytics &amp; Reports
           </h2>
-          <p className="text-sm text-[#41566c] dark:text-[#b8cadc] mt-1">
+          <p className="text-sm text-[#4a584d] dark:text-[#b7c4ba] mt-1">
             Interactive revenue, confectionery mix, and kitchen deck capacity insights.
           </p>
         </div>
         <button
           type="button"
           onClick={handleDownloadAnalytics}
-          className="liquid-glass px-5 py-2.5 rounded-xl text-sm font-semibold text-[#0f5a8a] dark:text-[#7dd3fc] flex items-center gap-2 min-h-[44px] whitespace-nowrap shrink-0"
+          className="liquid-glass px-5 py-2.5 rounded-xl text-sm font-semibold text-[#1e654c] dark:text-[#6ee7b7] flex items-center gap-2 min-h-[44px] whitespace-nowrap shrink-0"
         >
           <Download className="w-4 h-4" />
           Export CSV
@@ -60,10 +60,10 @@ export const ReportsPage: React.FC = () => {
 
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
         <div className="liquid-glass rounded-2xl p-6">
-          <p className="text-[11px] uppercase tracking-widest font-bold text-[#41566c] dark:text-[#b8cadc]">
+          <p className="text-[11px] uppercase tracking-widest font-bold text-[#4a584d] dark:text-[#b7c4ba]">
             Avg Order Value
           </p>
-          <p className="font-serif text-3xl text-[#0f5a8a] dark:text-[#7dd3fc] mt-2 tabular-nums">
+          <p className="font-serif text-3xl text-[#1e654c] dark:text-[#6ee7b7] mt-2 tabular-nums">
             ${avgOrderValue.toFixed(2)}
           </p>
           <p className="text-xs text-emerald-700 dark:text-emerald-400 mt-1 flex items-center gap-1 font-semibold">
@@ -72,25 +72,25 @@ export const ReportsPage: React.FC = () => {
         </div>
 
         <div className="liquid-glass rounded-2xl p-6">
-          <p className="text-[11px] uppercase tracking-widest font-bold text-[#41566c] dark:text-[#b8cadc]">
+          <p className="text-[11px] uppercase tracking-widest font-bold text-[#4a584d] dark:text-[#b7c4ba]">
             Weekly Units Sold
           </p>
-          <p className="font-serif text-3xl text-[#0f1f30] dark:text-[#eff6fc] mt-2 tabular-nums">
+          <p className="font-serif text-3xl text-[#1a241d] dark:text-[#f4f3ec] mt-2 tabular-nums">
             {products.reduce((s, p) => s + p.soldThisWeek, 0)}
           </p>
-          <p className="text-xs text-[#41566c] dark:text-[#b8cadc] mt-1">
+          <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba] mt-1">
             Across {products.length} curated SKUs
           </p>
         </div>
 
         <div className="liquid-glass rounded-2xl p-6">
-          <p className="text-[11px] uppercase tracking-widest font-bold text-[#41566c] dark:text-[#b8cadc]">
+          <p className="text-[11px] uppercase tracking-widest font-bold text-[#4a584d] dark:text-[#b7c4ba]">
             On-Time Courier Rate
           </p>
-          <p className="font-serif text-3xl text-[#0f1f30] dark:text-[#eff6fc] mt-2 tabular-nums">
+          <p className="font-serif text-3xl text-[#1a241d] dark:text-[#f4f3ec] mt-2 tabular-nums">
             98.6%
           </p>
-          <p className="text-xs text-[#41566c] dark:text-[#b8cadc] mt-1">
+          <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba] mt-1">
             Chilled VVIP fleet SLA
           </p>
         </div>

@@ -102,26 +102,26 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
   };
 
   return (
-    <div className="min-h-screen relative liquid-canvas-bg text-[#0f1f30] dark:text-[#eff6fc] transition-colors duration-300">
-      {/* Ambient Liquid Refraction Orbs (Sky, Seafoam, Periwinkle) */}
+    <div className="min-h-screen relative liquid-canvas-bg text-[#1a241d] dark:text-[#f4f3ec] transition-colors duration-300">
+      {/* Ambient Liquid Refraction Orbs (Pistachio, Champagne Gold, Sage) */}
       <div
         className="fixed inset-0 pointer-events-none overflow-hidden z-0"
         aria-hidden="true"
       >
-        <div className="absolute -top-28 left-[8%] w-[34rem] h-[34rem] rounded-full bg-sky-300/45 dark:bg-sky-600/30 blur-[95px]" />
-        <div className="absolute top-[18%] right-[4%] w-[38rem] h-[38rem] rounded-full bg-teal-200/50 dark:bg-teal-600/25 blur-[110px]" />
-        <div className="absolute top-[48%] left-[38%] w-[30rem] h-[30rem] rounded-full bg-indigo-200/45 dark:bg-indigo-700/25 blur-[105px]" />
-        <div className="absolute bottom-[-10%] left-[18%] w-[32rem] h-[32rem] rounded-full bg-cyan-200/45 dark:bg-cyan-700/25 blur-[100px]" />
+        <div className="absolute -top-28 left-[8%] w-[34rem] h-[34rem] rounded-full bg-emerald-300/35 dark:bg-emerald-700/28 blur-[95px]" />
+        <div className="absolute top-[18%] right-[4%] w-[38rem] h-[38rem] rounded-full bg-amber-200/45 dark:bg-amber-700/20 blur-[110px]" />
+        <div className="absolute top-[48%] left-[38%] w-[30rem] h-[30rem] rounded-full bg-lime-200/35 dark:bg-emerald-800/25 blur-[105px]" />
+        <div className="absolute bottom-[-10%] left-[18%] w-[32rem] h-[32rem] rounded-full bg-amber-100/50 dark:bg-amber-800/20 blur-[100px]" />
       </div>
 
       {/* Fixed Desktop Liquid Glass Sidebar */}
       <aside className="hidden lg:flex flex-col fixed top-4 bottom-4 left-4 w-64 z-40">
         <div className="liquid-glass-nav rounded-3xl h-full flex flex-col p-5">
           <div className="mb-7 px-2">
-            <h1 className="font-serif text-xl font-bold text-[#0f5a8a] dark:text-[#7dd3fc] leading-tight">
+            <h1 className="font-serif text-xl font-bold text-[#1e654c] dark:text-[#6ee7b7] leading-tight">
               Admin Portal
             </h1>
-            <p className="text-xs text-[#41566c] dark:text-[#b8cadc] mt-0.5">
+            <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba] mt-0.5">
               Sonali Cakes Management
             </p>
           </div>
@@ -138,7 +138,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                   `flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 ${
                     isActive
                       ? 'liquid-glass-accent text-white font-semibold'
-                      : 'text-[#41566c] dark:text-[#b8cadc] hover:bg-white/45 dark:hover:bg-white/10 hover:text-[#0f1f30] dark:hover:text-white'
+                      : 'text-[#4a584d] dark:text-[#b7c4ba] hover:bg-white/45 dark:hover:bg-white/10 hover:text-[#1a241d] dark:hover:text-white'
                   }`
                 }
               >
@@ -167,10 +167,10 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                 />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-bold text-[#0f1f30] dark:text-[#eff6fc] truncate">
+                <p className="text-xs font-bold text-[#1a241d] dark:text-[#f4f3ec] truncate">
                   {user.name}
                 </p>
-                <p className="text-[11px] text-[#41566c] dark:text-[#b8cadc] truncate">
+                <p className="text-[11px] text-[#4a584d] dark:text-[#b7c4ba] truncate">
                   {user.role}
                 </p>
               </div>
@@ -179,7 +179,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                 onClick={handleSignOut}
                 title="Switch Account / Login Screen"
                 aria-label="Sign out to login screen"
-                className="p-2 rounded-xl text-[#41566c] dark:text-[#b8cadc] hover:bg-white/45 dark:hover:bg-white/10 transition-colors"
+                className="p-2 rounded-xl text-[#4a584d] dark:text-[#b7c4ba] hover:bg-white/45 dark:hover:bg-white/10 transition-colors"
               >
                 <LogOut className="w-4 h-4" />
               </button>
@@ -193,10 +193,10 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
         <div className="max-w-[1440px] w-full mx-auto px-3 sm:px-6 lg:px-8">
           <div className="pointer-events-auto liquid-glass-nav rounded-2xl h-14 px-4 sm:px-6 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 min-w-0">
-              <span className="lg:hidden font-serif font-bold text-base text-[#0f5a8a] dark:text-[#7dd3fc] whitespace-nowrap">
+              <span className="lg:hidden font-serif font-bold text-base text-[#1e654c] dark:text-[#6ee7b7] whitespace-nowrap">
                 Sonali Cakes
               </span>
-              <span className="hidden lg:inline-block text-sm font-semibold text-[#41566c] dark:text-[#b8cadc] truncate">
+              <span className="hidden lg:inline-block text-sm font-semibold text-[#4a584d] dark:text-[#b7c4ba] truncate">
                 {getPageTitle()}
               </span>
             </div>
@@ -206,11 +206,11 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                 type="button"
                 onClick={() => dispatch(setPriorityModalOpen(true))}
                 aria-label="Review priority order notifications"
-                className="relative min-h-[40px] min-w-[40px] px-2.5 rounded-xl flex items-center justify-center gap-1.5 text-[#41566c] dark:text-[#b8cadc] hover:bg-white/45 dark:hover:bg-white/10 transition-colors"
+                className="relative min-h-[40px] min-w-[40px] px-2.5 rounded-xl flex items-center justify-center gap-1.5 text-[#4a584d] dark:text-[#b7c4ba] hover:bg-white/45 dark:hover:bg-white/10 transition-colors"
               >
                 <Bell className="w-[18px] h-[18px]" />
                 {pendingCount > 0 && (
-                  <span className="text-[11px] font-bold px-1.5 py-0.5 rounded-full bg-[#0f5a8a] text-white tabular-nums leading-none">
+                  <span className="text-[11px] font-bold px-1.5 py-0.5 rounded-full bg-[#1e654c] text-white tabular-nums leading-none">
                     {pendingCount}
                   </span>
                 )}
@@ -224,7 +224,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                     ? 'Switch to light mode'
                     : 'Switch to dark mode'
                 }
-                className="min-h-[40px] min-w-[40px] rounded-xl flex items-center justify-center text-[#41566c] dark:text-[#b8cadc] hover:bg-white/45 dark:hover:bg-white/10 transition-colors"
+                className="min-h-[40px] min-w-[40px] rounded-xl flex items-center justify-center text-[#4a584d] dark:text-[#b7c4ba] hover:bg-white/45 dark:hover:bg-white/10 transition-colors"
               >
                 {themeMode === 'dark' ? (
                   <Sun className="w-[18px] h-[18px] text-amber-300" />
@@ -251,37 +251,37 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
         <main className="px-3 sm:px-6 lg:px-8 pt-2 max-w-[1440px] w-full mx-auto">
           {children}
 
-          <footer className="mt-16 pt-8 border-t border-white/50 dark:border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#41566c] dark:text-[#b8cadc]">
+          <footer className="mt-16 pt-8 border-t border-white/50 dark:border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#4a584d] dark:text-[#b7c4ba]">
             <div>
-              <p className="font-serif italic text-lg text-[#0f5a8a] dark:text-[#7dd3fc]">
+              <p className="font-serif italic text-lg text-[#1e654c] dark:text-[#6ee7b7]">
                 Sonali Cakes
               </p>
               <p className="mt-1">
-                © 2024 Sonali Cakes · Artisanal Confections & Floral Design
+                © 2024 Sonali Cakes · Artisanal Confections &amp; Floral Design
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-5">
               <NavLink
                 to="/orders"
-                className="hover:text-[#0f5a8a] dark:hover:text-[#7dd3fc] transition-colors"
+                className="hover:text-[#1e654c] dark:hover:text-[#6ee7b7] transition-colors"
               >
                 Orders
               </NavLink>
               <NavLink
                 to="/inventory"
-                className="hover:text-[#0f5a8a] dark:hover:text-[#7dd3fc] transition-colors"
+                className="hover:text-[#1e654c] dark:hover:text-[#6ee7b7] transition-colors"
               >
                 Inventory
               </NavLink>
               <NavLink
                 to="/reports"
-                className="hover:text-[#0f5a8a] dark:hover:text-[#7dd3fc] transition-colors"
+                className="hover:text-[#1e654c] dark:hover:text-[#6ee7b7] transition-colors"
               >
                 Reports
               </NavLink>
               <NavLink
                 to="/login"
-                className="hover:text-[#0f5a8a] dark:hover:text-[#7dd3fc] transition-colors"
+                className="hover:text-[#1e654c] dark:hover:text-[#6ee7b7] transition-colors"
               >
                 Portal Login
               </NavLink>
@@ -304,8 +304,8 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                 className={({ isActive }) =>
                   `flex flex-col items-center justify-center min-h-[44px] text-[10px] font-medium transition-colors ${
                     isActive
-                      ? 'text-[#0f5a8a] dark:text-[#7dd3fc] font-bold'
-                      : 'text-[#41566c] dark:text-[#b8cadc]'
+                      ? 'text-[#1e654c] dark:text-[#6ee7b7] font-bold'
+                      : 'text-[#4a584d] dark:text-[#b7c4ba]'
                   }`
                 }
               >

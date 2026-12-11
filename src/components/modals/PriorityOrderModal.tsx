@@ -57,7 +57,7 @@ export const PriorityOrderModal: React.FC = () => {
       aria-labelledby="priority-modal-title"
     >
       <div
-        className="absolute inset-0 bg-[#0c1b2e]/55 dark:bg-black/70 backdrop-blur-md"
+        className="absolute inset-0 bg-[#101c15]/55 dark:bg-black/70 backdrop-blur-md"
         onClick={() => dispatch(setPriorityModalOpen(false))}
       />
 
@@ -66,65 +66,65 @@ export const PriorityOrderModal: React.FC = () => {
           type="button"
           onClick={() => dispatch(setPriorityModalOpen(false))}
           aria-label="Close notification modal"
-          className="absolute top-4 right-4 p-2 rounded-full text-[#41566c] dark:text-[#b8cadc] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+          className="absolute top-4 right-4 p-2 rounded-full text-[#4a584d] dark:text-[#b7c4ba] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
 
         <div className="p-7 sm:p-8">
-          <div className="w-16 h-16 rounded-full bg-sky-200/75 dark:bg-sky-500/25 border border-[#0f5a8a]/20 flex items-center justify-center mb-5 mx-auto shadow-inner">
-            <BellRing className="w-7 h-7 text-[#0f5a8a] dark:text-[#7dd3fc]" />
+          <div className="w-16 h-16 rounded-full bg-emerald-200/70 dark:bg-emerald-500/25 border border-[#1e654c]/20 flex items-center justify-center mb-5 mx-auto shadow-inner">
+            <BellRing className="w-7 h-7 text-[#1e654c] dark:text-[#6ee7b7]" />
           </div>
 
           <div className="text-center mb-6">
             <h2
               id="priority-modal-title"
-              className="text-2xl sm:text-3xl font-serif font-bold text-[#0f1f30] dark:text-[#eff6fc] mb-1.5"
+              className="text-2xl sm:text-3xl font-serif font-bold text-[#1a241d] dark:text-[#f4f3ec] mb-1.5"
             >
               New Order Received
             </h2>
-            <p className="text-sm text-[#41566c] dark:text-[#b8cadc]">
+            <p className="text-sm text-[#4a584d] dark:text-[#b7c4ba]">
               A new high-value order is awaiting your approval.
             </p>
           </div>
 
           <div className="liquid-glass-soft rounded-2xl p-5 mb-6 space-y-3">
             <div className="flex justify-between items-center text-sm">
-              <span className="text-[#41566c] dark:text-[#b8cadc] font-medium">
+              <span className="text-[#4a584d] dark:text-[#b7c4ba] font-medium">
                 Order ID
               </span>
-              <span className="font-mono font-bold text-[#0f5a8a] dark:text-[#7dd3fc] tabular-nums">
+              <span className="font-mono font-bold text-[#1e654c] dark:text-[#6ee7b7] tabular-nums">
                 {targetOrder.id}
               </span>
             </div>
             <div className="flex justify-between items-center text-sm">
-              <span className="text-[#41566c] dark:text-[#b8cadc] font-medium">
+              <span className="text-[#4a584d] dark:text-[#b7c4ba] font-medium">
                 Customer
               </span>
-              <span className="font-bold text-[#0f1f30] dark:text-[#eff6fc]">
+              <span className="font-bold text-[#1a241d] dark:text-[#f4f3ec]">
                 {targetOrder.customerName}
               </span>
             </div>
 
-            <div className="pt-2 space-y-1.5 border-t border-[#0f5a8a]/10 dark:border-white/10">
-              <p className="text-[11px] font-semibold text-[#41566c] dark:text-[#b8cadc] tracking-wide">
+            <div className="pt-2 space-y-1.5 border-t border-[#1e654c]/10 dark:border-white/10">
+              <p className="text-[11px] font-semibold text-[#4a584d] dark:text-[#b7c4ba] tracking-wide">
                 Item Details
               </p>
               {targetOrder.items.map((item) => (
                 <p
                   key={item.id}
-                  className="text-sm text-[#0f1f30] dark:text-[#eff6fc] leading-snug"
+                  className="text-sm text-[#1a241d] dark:text-[#f4f3ec] leading-snug"
                 >
                   {item.quantity}x {item.name}
                 </p>
               ))}
             </div>
 
-            <div className="pt-3 border-t border-[#0f5a8a]/15 dark:border-white/10 flex justify-between items-center">
-              <span className="text-xs font-bold tracking-wider uppercase text-[#41566c] dark:text-[#b8cadc]">
+            <div className="pt-3 border-t border-[#1e654c]/15 dark:border-white/10 flex justify-between items-center">
+              <span className="text-xs font-bold tracking-wider uppercase text-[#4a584d] dark:text-[#b7c4ba]">
                 Total Amount
               </span>
-              <span className="text-2xl font-bold font-serif text-[#0f5a8a] dark:text-[#7dd3fc] tabular-nums">
+              <span className="text-2xl font-bold font-serif text-[#1e654c] dark:text-[#6ee7b7] tabular-nums">
                 ${targetOrder.total.toLocaleString('en-US', { minimumFractionDigits: 2 })}
               </span>
             </div>
@@ -142,7 +142,7 @@ export const PriorityOrderModal: React.FC = () => {
             <button
               type="button"
               onClick={handleReject}
-              className="w-full py-3.5 px-6 rounded-xl font-semibold border border-[#0f5a8a]/25 dark:border-white/15 text-[#41566c] dark:text-[#eff6fc] hover:bg-black/5 dark:hover:bg-white/10 active:scale-[0.98] transition-all flex items-center justify-center gap-2 min-h-[44px]"
+              className="w-full py-3.5 px-6 rounded-xl font-semibold border border-[#1e654c]/25 dark:border-white/15 text-[#4a584d] dark:text-[#f4f3ec] hover:bg-black/5 dark:hover:bg-white/10 active:scale-[0.98] transition-all flex items-center justify-center gap-2 min-h-[44px]"
             >
               <XCircle className="w-4 h-4" />
               Reject Order
@@ -150,15 +150,15 @@ export const PriorityOrderModal: React.FC = () => {
             <button
               type="button"
               onClick={handleInspect}
-              className="w-full py-2 text-xs font-semibold text-[#0f5a8a] dark:text-[#7dd3fc] hover:underline"
+              className="w-full py-2 text-xs font-semibold text-[#1e654c] dark:text-[#6ee7b7] hover:underline"
             >
               Inspect Full Order Sheet
             </button>
           </div>
         </div>
 
-        <div className="bg-[#0f5a8a]/10 dark:bg-white/5 py-3 px-6 text-center border-t border-[#0f5a8a]/10 dark:border-white/10">
-          <p className="text-[11px] font-semibold tracking-widest uppercase text-[#0f5a8a] dark:text-[#7dd3fc]">
+        <div className="bg-[#1e654c]/10 dark:bg-white/5 py-3 px-6 text-center border-t border-[#1e654c]/10 dark:border-white/10">
+          <p className="text-[11px] font-semibold tracking-widest uppercase text-[#1e654c] dark:text-[#6ee7b7]">
             Priority Notification
           </p>
         </div>

@@ -50,17 +50,17 @@ export const AnalyticsCharts: React.FC = () => {
     { name: 'Floral Bouquets', value: Math.round(bouquetValue) },
   ];
 
-  const primary = isDark ? '#5cc2f2' : '#0f5a8a';
-  const secondary = isDark ? '#2dd4bf' : '#0d9488';
-  const gridColor = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(15,90,138,0.08)';
-  const axisColor = isDark ? '#b8cadc' : '#41566c';
+  const primary = isDark ? '#6ee7b7' : '#1e654c';
+  const secondary = isDark ? '#eab354' : '#c88a2e';
+  const gridColor = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(30,101,76,0.08)';
+  const axisColor = isDark ? '#b7c4ba' : '#4a584d';
 
   const tooltipStyle = {
-    backgroundColor: isDark ? 'rgba(12, 24, 42, 0.94)' : 'rgba(255, 255, 255, 0.94)',
+    backgroundColor: isDark ? 'rgba(14, 25, 19, 0.94)' : 'rgba(255, 254, 249, 0.94)',
     backdropFilter: 'blur(16px)',
     borderRadius: '14px',
-    border: isDark ? '1px solid rgba(125,211,252,0.22)' : '1px solid rgba(15,90,138,0.18)',
-    color: isDark ? '#eff6fc' : '#0f1f30',
+    border: isDark ? '1px solid rgba(110,231,183,0.22)' : '1px solid rgba(30,101,76,0.18)',
+    color: isDark ? '#f4f3ec' : '#1a241d',
     fontSize: '12px',
   };
 
@@ -68,11 +68,11 @@ export const AnalyticsCharts: React.FC = () => {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <div className="lg:col-span-7 liquid-glass rounded-2xl p-6">
         <div className="mb-5">
-          <h3 className="font-serif text-xl text-[#0f1f30] dark:text-[#eff6fc]">
+          <h3 className="font-serif text-xl text-[#1a241d] dark:text-[#f4f3ec]">
             6-Month Revenue Trajectory
           </h3>
-          <p className="text-xs text-[#41566c] dark:text-[#b8cadc]">
-            Monthly gross confectionery & floral sales (USD)
+          <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba]">
+            Monthly gross confectionery &amp; floral sales (USD)
           </p>
         </div>
         <div className="h-64 w-full">
@@ -110,10 +110,10 @@ export const AnalyticsCharts: React.FC = () => {
 
       <div className="lg:col-span-5 liquid-glass rounded-2xl p-6 flex flex-col">
         <div className="mb-3">
-          <h3 className="font-serif text-xl text-[#0f1f30] dark:text-[#eff6fc]">
+          <h3 className="font-serif text-xl text-[#1a241d] dark:text-[#f4f3ec]">
             Weekly Sales Mix
           </h3>
-          <p className="text-xs text-[#41566c] dark:text-[#b8cadc]">
+          <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba]">
             Cakes vs. Floral Bouquet share
           </p>
         </div>
@@ -139,7 +139,7 @@ export const AnalyticsCharts: React.FC = () => {
             </PieChart>
           </ResponsiveContainer>
         </div>
-        <div className="flex items-center justify-center gap-6 text-xs text-[#41566c] dark:text-[#b8cadc]">
+        <div className="flex items-center justify-center gap-6 text-xs text-[#4a584d] dark:text-[#b7c4ba]">
           <div className="flex items-center gap-2">
             <span className="w-3 h-3 rounded-full" style={{ backgroundColor: primary }} />
             <span className="font-medium">Cakes (${categoryMix[0].value.toLocaleString()})</span>
@@ -153,11 +153,11 @@ export const AnalyticsCharts: React.FC = () => {
 
       <div className="lg:col-span-12 liquid-glass rounded-2xl p-6">
         <div className="mb-4">
-          <h3 className="font-serif text-xl text-[#0f1f30] dark:text-[#eff6fc]">
+          <h3 className="font-serif text-xl text-[#1a241d] dark:text-[#f4f3ec]">
             Peak Kitchen Baking Windows
           </h3>
-          <p className="text-xs text-[#41566c] dark:text-[#b8cadc]">
-            Average trays & arrangements dispatched by hour
+          <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba]">
+            Average trays &amp; arrangements dispatched by hour
           </p>
         </div>
         <div className="h-52 w-full">
