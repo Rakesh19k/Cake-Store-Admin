@@ -220,6 +220,14 @@ async function startServer() {
           typeof body.scheduledDelivery === 'string'
             ? body.scheduledDelivery.trim().slice(0, 80)
             : 'Oct 27, 2024',
+        orderDate:
+          typeof body.orderDate === 'string'
+            ? body.orderDate.trim().slice(0, 40)
+            : undefined,
+        orderTime:
+          typeof body.orderTime === 'string'
+            ? body.orderTime.trim().slice(0, 40)
+            : undefined,
         image:
           typeof body.image === 'string' &&
           body.image.startsWith('https://')
@@ -657,6 +665,14 @@ async function startServer() {
           deliveryWindow:
             typeof body.deliveryWindow === 'string'
               ? body.deliveryWindow.trim().slice(0, 80)
+              : undefined,
+          orderDate:
+            typeof body.orderDate === 'string'
+              ? body.orderDate.trim().slice(0, 40)
+              : undefined,
+          orderTime:
+            typeof body.orderTime === 'string'
+              ? body.orderTime.trim().slice(0, 40)
               : undefined,
           paymentMethod:
             typeof body.paymentMethod === 'string'

@@ -86,6 +86,8 @@ export const orders = pgTable('orders', {
   collectionTitle: text('collection_title').notNull(),
   summaryItem: text('summary_item').notNull(),
   dateDisplay: text('date_display').notNull(),
+  orderDate: text('order_date').notNull().default(''),
+  orderTime: text('order_time').notNull().default(''),
   scheduledDelivery: text('scheduled_delivery').notNull(),
   deliveryWindow: text('delivery_window').notNull().default(''),
   deliveryVenue: text('delivery_venue').notNull(),

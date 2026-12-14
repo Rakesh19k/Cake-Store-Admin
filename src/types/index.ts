@@ -37,6 +37,9 @@ export interface Order {
   collectionTitle: string;
   summaryItem: string;
   dateDisplay: string;
+  orderDate?: string;
+  orderTime?: string;
+  createdAt?: string | null;
   scheduledDelivery: string;
   deliveryVenue: string;
   deliveryAddress: string;

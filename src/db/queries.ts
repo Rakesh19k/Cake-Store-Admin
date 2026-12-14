@@ -601,7 +601,82 @@ export async function getBootstrapData(
   }
 }
 
+function formatDateAndTimeFromDate(date: Date): {
+  orderDate: string;
+  orderTime: string;
+  dateDisplay: string;
+} {
+  const orderDate = date.toLocaleDateString('en-US', {
+    month: 'short',
+    day: '2-digit',
+    year: 'numeric',
+  });
+  const orderTime = date.toLocaleTimeString('en-US', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  });
+  return {
+    orderDate,
+    orderTime,
+    dateDisplay: `${orderDate}, ${orderTime}`,
+  };
+}
+
+function resolveOrderDateTime(row: typeof orders.$inferSelect): {
+  orderDate: string;
+  orderTime: string;
+  dateDisplay: string;
+} {
+  const explicitDate = row.orderDate?.trim() || '';
+  const explicitTime = row.orderTime?.trim() || '';
+
+  if (explicitDate || explicitTime) {
+    const fallback = row.createdAt
+      ? formatDateAndTimeFromDate(new Date(row.createdAt))
+      : { orderDate: '', orderTime: '', dateDisplay: row.dateDisplay };
+    const finalDate = explicitDate || fallback.orderDate;
+    const finalTime = explicitTime || fallback.orderTime;
+    return {
+      orderDate: finalDate,
+      orderTime: finalTime,
+      dateDisplay:
+        finalDate && finalTime
+          ? `${finalDate}, ${finalTime}`
+          : finalDate || finalTime || row.dateDisplay,
+    };
+  }
+
+  const rawDisplay = row.dateDisplay?.trim() || '';
+  if (rawDisplay && rawDisplay.toLowerCase() !== 'just now') {
+    const commaIdx = rawDisplay.lastIndexOf(',');
+    if (commaIdx > 0) {
+      return {
+        orderDate: rawDisplay.slice(0, commaIdx).trim(),
+        orderTime: rawDisplay.slice(commaIdx + 1).trim(),
+        dateDisplay: rawDisplay,
+      };
+    }
+    return {
+      orderDate: rawDisplay,
+      orderTime: '',
+      dateDisplay: rawDisplay,
+    };
+  }
+
+  if (row.createdAt) {
+    return formatDateAndTimeFromDate(new Date(row.createdAt));
+  }
+
+  return {
+    orderDate: 'Today',
+    orderTime: '',
+    dateDisplay: 'Today',
+  };
+}
+
 function mapOrderRow(row: typeof orders.$inferSelect): Order {
+  const { dateDisplay } = resolveOrderDateTime(row);
   return {
     id: row.id,
     customerName: row.customerName,
@@ -610,7 +685,15 @@ function mapOrderRow(row: typeof orders.$inferSelect): Order {
     customerPhone: row.customerPhone,
     collectionTitle: row.collectionTitle,
     summaryItem: row.summaryItem,
-    dateDisplay: row.dateDisplay,
+    dateDisplay:
+      row.dateDisplay?.trim().toLowerCase() === 'just now' &&
+      !row.orderDate?.trim() &&
+      !row.orderTime?.trim()
+        ? 'Just now'
+        : dateDisplay,
+    orderDate: row.orderDate?.trim() || undefined,
+    orderTime: row.orderTime?.trim() || undefined,
+    createdAt: row.createdAt ? row.createdAt.toISOString() : null,
     scheduledDelivery: row.scheduledDelivery,
     deliveryVenue: row.deliveryVenue,
     deliveryAddress: row.deliveryAddress,
@@ -756,6 +839,8 @@ export async function createOrderRecord(input: {
   deliveryVenue: string;
   deliveryAddress: string;
   scheduledDelivery: string;
+  orderDate?: string;
+  orderTime?: string;
   image?: string;
   isPriority?: boolean;
 }): Promise<Order> {
@@ -800,11 +885,24 @@ export async function createOrderRecord(input: {
       },
     ];
 
+    const nowFormatted = formatDateAndTimeFromDate(new Date());
+    const explicitOrderDate = input.orderDate?.trim() || '';
+    const explicitOrderTime = input.orderTime?.trim() || '';
+    const finalDateDisplay =
+      explicitOrderDate || explicitOrderTime
+        ? [explicitOrderDate || nowFormatted.orderDate, explicitOrderTime || nowFormatted.orderTime]
+            .filter(Boolean)
+            .join(', ')
+        : 'Just now';
+
     const timeline: TimelineEvent[] = [
       {
         id: 't1',
         title: 'Order Received',
-        timestamp: 'Just now',
+        timestamp:
+          explicitOrderDate || explicitOrderTime
+            ? finalDateDisplay
+            : nowFormatted.dateDisplay,
         description: 'Received via boutique portal.',
         completed: true,
       },
@@ -843,7 +941,9 @@ export async function createOrderRecord(input: {
         customerPhone: input.customerPhone.trim() || '+1 (555) 201-9988',
         collectionTitle: input.itemName,
         summaryItem,
-        dateDisplay: 'Just now',
+        dateDisplay: finalDateDisplay,
+        orderDate: explicitOrderDate,
+        orderTime: explicitOrderTime,
         scheduledDelivery: input.scheduledDelivery || 'Oct 26, 2024',
         deliveryVenue: input.deliveryVenue.trim() || 'Private Residence',
         deliveryAddress:
@@ -1281,6 +1381,7 @@ function mapStorefrontOrder(row: typeof orders.$inferSelect) {
   const status = (row.status || 'pending') as OrderStatus;
   const timeline = (row.timeline ?? []) as TimelineEvent[];
   const items = (row.items ?? []) as OrderItem[];
+  const { orderDate, orderTime, dateDisplay } = resolveOrderDateTime(row);
   const computedSubtotal =
     row.subtotal > 0
       ? row.subtotal
@@ -1300,6 +1401,9 @@ function mapStorefrontOrder(row: typeof orders.$inferSelect) {
     customerEmail: row.customerEmail,
     shippingAddress: row.deliveryAddress,
     deliveryVenue: row.deliveryVenue,
+    orderDate,
+    orderTime,
+    dateDisplay,
     deliveryDate: row.scheduledDelivery,
     deliveryWindow: row.deliveryWindow,
     paymentMethod: row.paymentMethod,
@@ -1462,6 +1566,8 @@ export async function createStorefrontOrder(input: {
   deliveryVenue?: string;
   deliveryDate: string;
   deliveryWindow?: string;
+  orderDate?: string;
+  orderTime?: string;
   paymentMethod?: string;
   subtotal?: number;
   deliveryFee?: number;
@@ -1617,11 +1723,24 @@ export async function createStorefrontOrder(input: {
       ? `${input.deliveryDate.trim()} · ${input.deliveryWindow.trim()}`
       : input.deliveryDate.trim();
 
+    const nowFormatted = formatDateAndTimeFromDate(new Date());
+    const explicitOrderDate = input.orderDate?.trim() || '';
+    const explicitOrderTime = input.orderTime?.trim() || '';
+    const finalDateDisplay =
+      explicitOrderDate || explicitOrderTime
+        ? [explicitOrderDate || nowFormatted.orderDate, explicitOrderTime || nowFormatted.orderTime]
+            .filter(Boolean)
+            .join(', ')
+        : 'Just now';
+
     const timeline: TimelineEvent[] = [
       {
         id: 't1',
         title: 'Order Received',
-        timestamp: 'Just now',
+        timestamp:
+          explicitOrderDate || explicitOrderTime
+            ? finalDateDisplay
+            : nowFormatted.dateDisplay,
         description: 'Placed via Sonali Cakes online storefront.',
         completed: true,
       },
@@ -1661,7 +1780,9 @@ export async function createStorefrontOrder(input: {
         customerPhone: input.customerPhone.trim(),
         collectionTitle: firstItem.name,
         summaryItem,
-        dateDisplay: 'Just now',
+        dateDisplay: finalDateDisplay,
+        orderDate: explicitOrderDate,
+        orderTime: explicitOrderTime,
         scheduledDelivery: scheduledDisplay,
         deliveryWindow: input.deliveryWindow?.trim() || '',
         deliveryVenue: input.deliveryVenue?.trim() || 'Online Storefront Delivery',

@@ -26,6 +26,7 @@ import {
 } from '../store/slices/ordersSlice';
 import { setAssistanceModalOpen } from '../store/slices/uiSlice';
 import { OrderStatus } from '../types';
+import { formatOrderDateParts } from '../utils/orderDate';
 
 const WORKFLOW_STEPS: {
   status: OrderStatus;
@@ -130,6 +131,9 @@ export const OrderDetailPage: React.FC = () => {
                 </h3>
                 <p className="text-sm text-[#4a584d] dark:text-[#b7c4ba] mt-1">
                   Scheduled for Delivery: {order.scheduledDelivery}
+                </p>
+                <p className="text-xs text-[#4a584d]/85 dark:text-[#b7c4ba]/85 mt-1 tabular-nums">
+                  Order Placed: {formatOrderDateParts(order).combined}
                 </p>
               </div>
               <div className="sm:text-right">

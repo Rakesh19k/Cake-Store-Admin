@@ -27,6 +27,7 @@ import {
 } from '../store/slices/ordersSlice';
 import { setNewOrderModalOpen } from '../store/slices/uiSlice';
 import { OrderStatus } from '../types';
+import { formatOrderDateParts } from '../utils/orderDate';
 
 const STATUS_TABS: { key: OrderStatus | 'all'; label: string }[] = [
   { key: 'all', label: 'All' },
@@ -253,14 +254,16 @@ export const OrdersPage: React.FC = () => {
               <tr className="bg-white/35 dark:bg-black/20 text-[11px] uppercase tracking-[0.12em] font-bold text-[#4a584d] dark:text-[#b7c4ba]">
                 <th className="px-7 py-5">Order ID</th>
                 <th className="px-5 py-5">Customer</th>
-                <th className="px-5 py-5">Date &amp; Time</th>
+                <th className="px-5 py-5">Order Date &amp; Time</th>
                 <th className="px-5 py-5">Total</th>
                 <th className="px-5 py-5">Status</th>
                 <th className="px-7 py-5 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#1e654c]/10 dark:divide-white/10">
-              {paginatedOrders.map((order) => (
+              {paginatedOrders.map((order) => {
+                const { date, time } = formatOrderDateParts(order);
+                return (
                 <tr
                   key={order.id}
                   onClick={() =>
@@ -286,8 +289,13 @@ export const OrdersPage: React.FC = () => {
                       </div>
                     </div>
                   </td>
-                  <td className="px-5 py-5 text-sm text-[#4a584d] dark:text-[#b7c4ba]">
-                    {order.dateDisplay}
+                  <td className="px-5 py-5 text-sm text-[#1a241d] dark:text-[#f4f3ec]">
+                    <div className="font-medium leading-snug">{date}</div>
+                    {time && (
+                      <div className="text-xs text-[#4a584d] dark:text-[#b7c4ba] tabular-nums mt-0.5">
+                        {time}
+                      </div>
+                    )}
                   </td>
                   <td className="px-5 py-5 text-sm font-bold text-[#1a241d] dark:text-[#f4f3ec] tabular-nums">
                     ${order.total.toFixed(2)}
@@ -324,14 +332,17 @@ export const OrdersPage: React.FC = () => {
                     </div>
                   </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>
 
         {/* Mobile Touch Cards */}
         <div className="md:hidden divide-y divide-[#1e654c]/10 dark:divide-white/10">
-          {paginatedOrders.map((order) => (
+          {paginatedOrders.map((order) => {
+            const { combined } = formatOrderDateParts(order);
+            return (
             <div
               key={order.id}
               onClick={() =>
@@ -348,7 +359,7 @@ export const OrdersPage: React.FC = () => {
                     {order.customerName}
                   </p>
                   <p className="text-xs text-[#4a584d] dark:text-[#b7c4ba]">
-                    {order.summaryItem} · {order.dateDisplay}
+                    {order.summaryItem} · {combined}
                   </p>
                 </div>
                 <span className="font-bold text-sm text-[#1a241d] dark:text-[#f4f3ec] tabular-nums">
@@ -362,7 +373,8 @@ export const OrdersPage: React.FC = () => {
                 </span>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
 
         {paginatedOrders.length === 0 && (
